@@ -1,0 +1,10 @@
+* text=auto eol=lf
+*.xlsx binary
+
+# Left out of the public copy made with `git archive` (see docs/third-party.md):
+# the Bank Indonesia price table and files that repeat its prices, and raw snapshots of other sources.
+data/prices.csv export-ignore
+data/questions.csv export-ignore
+data/inputs.csv export-ignore
+data/example_request.json export-ignore
+research export-ignore

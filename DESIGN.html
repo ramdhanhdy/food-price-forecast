@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Food Price Outlook: data research and design</title>
+<style>
+  :root { --ink:#111; --body:#333; --muted:#6b6b6b; --line:#e4e4e4; --blue:#1d4ed8; --bg:#fff; --soft:#f6f6f4; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--body); font:16px/1.65 "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 820px; margin: 0 auto; padding: 48px 20px 80px; }
+  h1 { color:var(--ink); font-size: clamp(28px, 5vw, 40px); line-height:1.15; letter-spacing:-.02em; margin:0 0 12px; }
+  .lead { font-size:18px; color:var(--ink); margin:0 0 8px; }
+  .date { color:var(--muted); font-size:14px; margin:0 0 36px; }
+  h2 { color:var(--ink); font-size:23px; letter-spacing:-.01em; margin:52px 0 12px; padding-top:20px; border-top:1px solid var(--line); }
+  h3 { color:var(--ink); font-size:17px; margin:26px 0 6px; }
+  p { margin:0 0 14px; }
+  ul, ol { margin:0 0 16px; padding-left:22px; }
+  li { margin-bottom:7px; }
+  strong { color:var(--ink); }
+  code { font:13.5px "JetBrains Mono", ui-monospace, Consolas, monospace; background:var(--soft); padding:1px 5px; border-radius:4px; }
+  .wrap { overflow-x:auto; margin:14px 0 18px; }
+  table { border-collapse:collapse; width:100%; font-size:14.5px; min-width:520px; }
+  th, td { text-align:left; padding:9px 10px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { color:var(--ink); font-weight:600; border-bottom:2px solid var(--ink); white-space:nowrap; }
+  td.r, th.r { text-align:right; font-variant-numeric: tabular-nums; }
+  .box { border:1px solid var(--blue); border-radius:8px; padding:14px 16px; margin:16px 0; }
+  .box p:last-child, .box ul:last-child { margin-bottom:0; }
+  .note { color:var(--muted); font-size:14px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Food Price Outlook</h1>
+  <p class="lead">A weekly outlook for restaurant and retail buyers: which staple food prices are likely to jump or fall in the next two weeks, compared with what is usual for the season.</p>
+  <p class="date">Data research and design, 21 December 2026. Nothing has been modelled yet.</p>
+
+  <div class="box">
+    <p><strong>Note added 22 December 2026.</strong> This page was written before any forecast was scored. It is not a description of what was built; see <code>README.md</code> and <code>docs/method.md</code>. The text below is unchanged, except that sections 8 and 9 (working notes) were removed and the word "free" was replaced in the short version.</p>
+    <p><strong>What changed since</strong></p>
+    <ul>
+      <li>Six foods, not ten. No slow-staple questions and no 30-day questions.</li>
+      <li>Rain is in the first version: Open-Meteo Historical Weather API, Best Match, a blend of ECMWF IFS, ERA5 and ERA5-Land. Only days at least 6 days before the question date are used.</li>
+      <li>Prices are cleaned before they are used and before questions are settled.</li>
+      <li>No Jakarta comparison. Variety prices are used for the two chilies only.</li>
+      <li>The statistical model and Jev do not get exactly the same facts.</li>
+      <li>No outlook page, track record or weekly job exists.</li>
+      <li>The rule in section 5 says "beats". A stricter 90% range test was added with the first scores. It now also needs at least 10 "yes" and 10 "no" outcomes.</li>
+    </ul>
+    <p><strong>Corrections to the text below</strong></p>
+    <ul>
+      <li>Shallots rose 10% or more in about 1 of 9 two-week periods, not 1 of 5.</li>
+      <li>Section 2 table: rice "Rise &ge; 5%" is 1%, not 2%. Shallot "Fall &ge; 5%" is 23%, not 24%. The table uses uncleaned prices, and no script here produces it.</li>
+      <li>The "1 of 25" figure for rice is for a rise of 2% or more.</li>
+      <li>The market type is now confirmed: the prices used are from traditional markets.</li>
+      <li>Section 1 says the terms of use were not checked. They have been since: the Bank Indonesia price site says all rights reserved and gives no reuse permission. A public copy does not include the price data. See <code>docs/third-party.md</code>.</li>
+      <li>Thresholds were chosen after looking at 2018 to 2026 prices, which include the test years.</li>
+      <li>The estimate of two months for a meaningful live record has no analysis behind it.</li>
+    </ul>
+  </div>
+
+  <div class="box">
+    <p><strong>Short version</strong></p>
+    <ul>
+      <li>The data exists and can be read without a login: nine years of daily national prices for ten staple foods, downloadable by script.</li>
+      <li>Chili and shallots move a lot (a 10% jump happens in about 1 of every 5 two-week periods). Rice, beef, cooking oil and sugar almost never move that fast.</li>
+      <li>The decision model is Jev. It has no web access, so the project supplies everything it knows about each question.</li>
+      <li>That makes a full historical test possible before anything is shown, which a web-searching model could not offer.</li>
+    </ul>
+  </div>
+
+  <h2>1. The data</h2>
+  <h3>Main source, checked today</h3>
+  <p>Bank Indonesia's national food price information centre (PIHPS) publishes daily prices. Its table endpoint answered a plain scripted request with no login.</p>
+  <ul>
+    <li><strong>Coverage:</strong> 1 January 2018 to 21 December 2026, working days only. About 2,320 days per series.</li>
+    <li><strong>Items:</strong> 10 food groups and 21 varieties under them, 31 series in total, 72,027 price points nationally.</li>
+    <li><strong>Grain:</strong> national, and per province (34 listed). Per city and per market exist as parameters but were not tested.</li>
+    <li><strong>Market type:</strong> traditional markets by default. A second type returned different prices; which type each number means is not yet confirmed.</li>
+    <li><strong>Gaps:</strong> not checked yet.</li>
+  </ul>
+  <h3>Second source for cross-checking</h3>
+  <p>The National Food Agency price panel returned today's and yesterday's national prices for its own item list through a public endpoint. Whether it serves history was not tested.</p>
+  <h3>Checked and not usable yet</h3>
+  <ul>
+    <li><strong>Jakarta food price site:</strong> its public endpoint returned an error to a plain request.</li>
+    <li><strong>Trade ministry price system:</strong> the page loads but its data calls were not explored.</li>
+    <li><strong>World Food Programme prices:</strong> available, but monthly, so too slow for two-week questions.</li>
+  </ul>
+  <p class="note">Not checked: the terms of use of the Bank Indonesia site for automated downloads and for republishing the numbers on a public page.</p>
+
+  <h2>2. What the prices do</h2>
+  <p>Each row shows how often the national price rose or fell by at least that much over a two-week period, counted over every two-week period since 2018. The last column shows how strongly the season matters.</p>
+  <div class="wrap"><table>
+    <tr><th>Food</th><th class="r">Rise ≥ 2%</th><th class="r">Rise ≥ 5%</th><th class="r">Rise ≥ 10%</th><th class="r">Fall ≥ 5%</th><th>Season effect</th></tr>
+    <tr><td>Bird's eye chili</td><td class="r">43%</td><td class="r">33%</td><td class="r">20%</td><td class="r">32%</td><td>10% jump: 7% of periods in March, 42% in December</td></tr>
+    <tr><td>Red chili</td><td class="r">45%</td><td class="r">34%</td><td class="r">20%</td><td class="r">32%</td><td>10% jump: 7% in January, 33% in December</td></tr>
+    <tr><td>Shallots</td><td class="r">39%</td><td class="r">25%</td><td class="r">11%</td><td class="r">24%</td><td>10% jump: 1% in September, 19% in April</td></tr>
+    <tr><td>Chicken</td><td class="r">30%</td><td class="r">10%</td><td class="r">2%</td><td class="r">9%</td><td>5% jump: 0% in January, 24% in April</td></tr>
+    <tr><td>Garlic</td><td class="r">19%</td><td class="r">9%</td><td class="r">4%</td><td class="r">6%</td><td>5% jump: 0% in September, 22% in March</td></tr>
+    <tr><td>Eggs</td><td class="r">20%</td><td class="r">7%</td><td class="r">2%</td><td class="r">4%</td><td>5% jump: 0% in January, 21% in December</td></tr>
+    <tr><td>Sugar</td><td class="r">6%</td><td class="r">2%</td><td class="r">0.6%</td><td class="r">1%</td><td>5% jump: at most 9% (March)</td></tr>
+    <tr><td>Cooking oil</td><td class="r">6%</td><td class="r">2%</td><td class="r">0.7%</td><td class="r">1%</td><td>5% jump: at most 8% (March)</td></tr>
+    <tr><td>Beef</td><td class="r">5%</td><td class="r">2%</td><td class="r">0.3%</td><td class="r">1%</td><td>5% jump: at most 7% (April)</td></tr>
+    <tr><td>Rice</td><td class="r">4%</td><td class="r">2%</td><td class="r">0.5%</td><td class="r">1%</td><td>5% jump: at most 4% (May)</td></tr>
+  </table></div>
+  <p><strong>What this means for the design:</strong></p>
+  <ul>
+    <li><strong>Three groups.</strong> Fast movers (both chilies, shallots), seasonal movers (chicken, garlic, eggs) and slow staples (rice, beef, oil, sugar). One threshold cannot serve all three.</li>
+    <li><strong>Season is the first thing to beat.</strong> "It is December" already tells a lot about chili and eggs. A forecast is only worth showing if it beats the usual rate for that season, not the all-year rate.</li>
+    <li><strong>Slow staples give little to forecast.</strong> A fast rise in rice happened in about 1 of 25 periods. These can be shown as "stable as usual" most weeks, with rare alerts.</li>
+  </ul>
+  <p class="note">The month figures count calendar months. Ramadan and Eid move each year, so the real festive effect is probably sharper than these numbers show.</p>
+
+  <h2>3. The questions</h2>
+  <p>Every week, each food gets dated yes/no questions that the price table itself can settle.</p>
+  <div class="wrap"><table>
+    <tr><th>Group</th><th>Question asked each week</th><th>Settled by</th></tr>
+    <tr><td>Fast movers</td><td>Will the national price be at least 10% higher in 14 days? At least 20% higher? At least 10% lower?</td><td>The published price on day 14</td></tr>
+    <tr><td>Seasonal movers</td><td>At least 5% higher? At least 10% higher? At least 5% lower?</td><td>Same</td></tr>
+    <tr><td>Slow staples</td><td>At least 2% higher in 14 days? At least 5% higher in 30 days?</td><td>Same</td></tr>
+  </table></div>
+  <ul>
+    <li><strong>Paired thresholds</strong> give a free consistency check: the chance of the higher jump can never exceed the chance of the lower one.</li>
+    <li><strong>Usual rate</strong> for each question comes from past periods of the same length in the same season.</li>
+    <li><strong>Settling is automatic.</strong> No person decides whether a forecast was right.</li>
+  </ul>
+
+  <h2>4. The decision model</h2>
+  <p>Jev answers yes/no questions with a probability. It does not search the web and is not meant to rely on what it remembers, so each call must carry the facts the answer depends on.</p>
+  <h3>What goes into each call (the feature store)</h3>
+  <ul>
+    <li><strong>Recent price path:</strong> today's price, the change over the last 7, 14 and 30 days, and how far the price sits from its one-year range.</li>
+    <li><strong>Calendar:</strong> month, days to Ramadan, Eid, Christmas and New Year, rainy or dry season.</li>
+    <li><strong>Usual rate:</strong> how often this question was true in the same season in earlier years.</li>
+    <li><strong>Related prices:</strong> the varieties under the same food, and Jakarta against the national price.</li>
+    <li><strong>Later, if they pass the test:</strong> rainfall and weather warnings in the main growing regions, and recent news headlines about supply.</li>
+  </ul>
+  <p>All of it is computed by code from the price table and a calendar. The first version uses no news, because past news cannot be rebuilt reliably for a historical test.</p>
+  <h3>Cost</h3>
+  <p>Jev is priced at $0.042 per million input tokens, with free output. A six-year weekly test over ten foods is about 3,100 calls. At an assumed 1,500 tokens per call that is under 5 million tokens, so well under one dollar. A personal API key is needed.</p>
+
+  <h2>5. The test, defined before anything is run</h2>
+  <p>Three forecasters answer the same questions, and each is scored the same way.</p>
+  <ol>
+    <li><strong>Usual rate:</strong> always answers with the seasonal rate. This is the baseline.</li>
+    <li><strong>Simple statistical model:</strong> a small model on the recent price path and the calendar.</li>
+    <li><strong>Jev:</strong> given the same facts as text.</li>
+  </ol>
+  <ul>
+    <li><strong>Method:</strong> step through 2021 to 2026 week by week. At each week, use only data that existed then (2018 to 2020 serves as the starting history).</li>
+    <li><strong>Score:</strong> the Brier score, which penalises confident wrong answers, compared with the baseline. Also whether "70% likely" really happened about 70% of the time.</li>
+    <li><strong>Rule for showing a forecast:</strong> a food and question is shown as a forecast only where the forecaster beats the seasonal rate on the test. Elsewhere the page shows the usual rate and says it is history, not a forecast.</li>
+    <li><strong>An honest result is allowed.</strong> If the simple model beats Jev, or nothing beats the seasonal rate for a food, the page says so. That comparison is the point of the project.</li>
+  </ul>
+  <p><strong>One weakness to state openly:</strong> Jev may have seen some of these years during training. Its historical score is therefore a best case. The real test is the weekly record that builds after launch, which takes about two months to become meaningful.</p>
+
+  <h2>6. What a buyer sees</h2>
+  <ul>
+    <li><strong>One line per food:</strong> a short status ("Likely to jump", "Slightly above usual", "Stable as usual"), a plain sentence of why, and a suggested action such as buy ahead or wait.</li>
+    <li><strong>No raw forecast percentage.</strong> Likelihood is shown as a position and a word on one five-level scale, next to a marker for the usual rate.</li>
+    <li><strong>A track record page:</strong> every past question, what was forecast, what happened, and the running score against the baseline.</li>
+    <li><strong>Hidden when it adds nothing:</strong> a forecast that is the same as usual is grouped under "as usual", not shown as news.</li>
+  </ul>
+
+  <h2>7. Limits</h2>
+  <ul>
+    <li><strong>National average, not your supplier's price.</strong> A restaurant in one city may pay differently. Province prices exist and can come later.</li>
+    <li><strong>Working days only.</strong> No weekend prices.</li>
+    <li><strong>Policy shocks are not in the data.</strong> A price cap or an export ban, like cooking oil in 2022, cannot be foreseen from prices and a calendar.</li>
+    <li><strong>Retail prices lag.</strong> Buyers who pay wholesale prices see moves earlier than this table does.</li>
+  </ul>
+
+  <h2>Sources</h2>
+  <ul class="note">
+    <li>Bank Indonesia PIHPS price table, queried 21 December 2026: bi.go.id/hargapangan</li>
+    <li>National Food Agency price panel, queried 21 December 2026: panelharga.badanpangan.go.id</li>
+    <li>TypeSafe documentation on Jev, models and pricing: docs.typesafe.ai</li>
+    <li>World Food Programme food prices for Indonesia: data.humdata.org</li>
+  </ul>
+</main>
+</body>
+</html>

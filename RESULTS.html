@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Food Price Outlook: historical test results</title>
+<style>
+:root { --ink:#111; --body:#333; --muted:#6b6b6b; --line:#e4e4e4; --blue:#1d4ed8; }
+* { box-sizing:border-box; }
+body { margin:0; color:var(--body); font:16px/1.65 "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+main { max-width:820px; margin:0 auto; padding:40px 18px 72px; }
+h1 { color:var(--ink); font-size:clamp(26px,5vw,38px); line-height:1.15; letter-spacing:-.02em; margin:0 0 10px; }
+.lead { font-size:18px; color:var(--ink); margin:0 0 6px; }
+.date { color:var(--muted); font-size:14px; margin:0 0 28px; }
+h2 { color:var(--ink); font-size:22px; margin:44px 0 10px; padding-top:18px; border-top:1px solid var(--line); }
+p { margin:0 0 14px; } ul { margin:0 0 16px; padding-left:22px; } li { margin-bottom:7px; }
+strong { color:var(--ink); }
+.wrap { overflow-x:auto; margin:12px 0 16px; }
+table { border-collapse:collapse; width:100%; font-size:14.5px; min-width:480px; }
+th, td { text-align:left; padding:8px 9px; border-bottom:1px solid var(--line); }
+th { color:var(--ink); border-bottom:2px solid var(--ink); }
+.r { text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
+.win { color:var(--blue); font-weight:600; }
+.box { border:1px solid var(--blue); border-radius:8px; padding:14px 16px; margin:14px 0; }
+.box ul { margin-bottom:0; }
+.note { color:var(--muted); font-size:14px; }
+</style></head><body><main>
+<h1>Food Price Outlook: historical test</h1>
+<p class="lead">Can a small model say, better than the season alone, whether a staple food price in Indonesia will jump or fall in the next two weeks? This test did not show a clear lead.</p>
+<p class="date">5,508 weekly questions on six foods. Question dates 4 January 2021 to 30 November 2026. Prices downloaded 21 December 2026; rerun with corrected timing rules 22 December 2026.</p>
+
+<div class="box"><ul>
+<li><strong>No clear lead over the seasonal usual rate was shown</strong> for the statistical model.</li>
+<li>Its Brier score was 3.4% lower, but the 90% range of the difference (&minus;0.0044 to +0.0001) includes zero.</li>
+<li>On single questions, 13 of 18 have a lower score and none is better on the range test.</li>
+<li>Garlic gives 80% of the net gain. Without garlic the difference is 0.7% and also unclear.</li>
+<li>Against the usual rate of the last three years, a weaker baseline, the whole range is in the model&#x27;s favour.</li>
+<li>The model is too confident when it states a high chance.</li>
+</ul></div>
+
+<h2>1. The test</h2>
+<ul>
+<li><strong>Questions:</strong> one set each week, three yes/no questions per food about the price 14 days later, for example &quot;at least 10% higher?&quot;.</li>
+<li><strong>Forecasters:</strong> the usual rate for the season, the usual rate of the last three years, and a logistic regression refitted each quarter. None needs a key.</li>
+<li><strong>Cutoff:</strong> a forecast counts as issued at the end of the question date. The price of that day is used. Past outcomes must have been known strictly before it, and before the quarter start for training. Rain is used up to 6 days before.</li>
+<li><strong>Settling:</strong> two cleaned prices are compared, the one known on the question date and the closing price around day 14. A closing price is final once three later working days have a price. No person decides an outcome.</li>
+<li><strong>Score:</strong> the Brier score, the mean squared gap between stated chance and outcome. Lower is better.</li>
+<li><strong>Verdict:</strong> <em>better</em> or <em>worse</em> only if the whole 90% range of the score difference, resampled in four-week blocks, is on one side of zero. Otherwise <em>unclear</em>. A question with fewer than 10 &quot;yes&quot; or 10 &quot;no&quot; outcomes gets <em>too few events</em>.</li>
+<li><strong>Coverage:</strong> all 5,508 settled test questions have all three forecasts. None was dropped or filled in.</li>
+<li><strong>Timing check:</strong> 16 question dates and 8 quarter starts were rebuilt with all later prices and rain replaced by random values. There were no differences.</li>
+</ul>
+<p>Details and a worked example are in <a href="docs/method.md">docs/method.md</a>.</p>
+
+<h2>2. Overall result</h2>
+<div class="wrap"><table>
+<tr><th>Forecaster</th><th class="r">Brier score</th><th class="r">Against seasonal rate</th><th>Verdict</th></tr>
+<tr><td>Seasonal usual rate</td><td class="r">0.0628</td><td class="r">baseline</td><td></td></tr>
+<tr><td>Usual rate, last three years</td><td class="r">0.0644</td><td class="r">&minus;2.5%</td><td>not tested</td></tr>
+<tr><td>Statistical model</td><td class="r">0.0607</td><td class="r">+3.4%</td><td>unclear</td></tr>
+</table></div>
+<ul>
+<li><strong>Statistical model minus seasonal rate:</strong> &minus;0.0021, 90% range &minus;0.0044 to +0.0001. Below zero favours the model. Verdict: unclear.</li>
+<li><strong>Statistical model minus last three years:</strong> &minus;0.0037, range &minus;0.0065 to &minus;0.0011. Verdict: better.</li>
+<li><strong>The result leans on a few weeks.</strong> The four weeks from 16 December 2024 to 6 January 2025 give 30% of the gain over the seasonal rate. Without them it is still unclear.</li>
+<li><strong>Garlic carries most of it.</strong> Other foods partly cancel each other. Without garlic the lead is 0.7%. For the two chilies together the model is 1.5% worse than the seasonal rate. Both are unclear.</li>
+</ul>
+
+<h2>3. Result per question</h2>
+<p>Statistical model against the seasonal usual rate. A positive percentage means a lower Brier score.</p>
+<div class="wrap"><table>
+<tr><th>Food</th><th>Question</th><th class="r">Happened</th><th class="r">Against seasonal</th><th>Verdict</th></tr>
+<tr><td>Bird&#x27;s eye chili</td><td>Rise &ge; 10%</td><td class="r">54 of 306</td><td class="r">+8%</td><td>unclear</td></tr>
+<tr><td>Bird&#x27;s eye chili</td><td>Rise &ge; 20%</td><td class="r">20 of 306</td><td class="r">+2%</td><td>unclear</td></tr>
+<tr><td>Bird&#x27;s eye chili</td><td>Fall &ge; 10%</td><td class="r">51 of 306</td><td class="r">&minus;4%</td><td>unclear</td></tr>
+<tr><td>Red chili</td><td>Rise &ge; 10%</td><td class="r">60 of 306</td><td class="r">&minus;5%</td><td>unclear</td></tr>
+<tr><td>Red chili</td><td>Rise &ge; 20%</td><td class="r">18 of 306</td><td class="r">&minus;1%</td><td>unclear</td></tr>
+<tr><td>Red chili</td><td>Fall &ge; 10%</td><td class="r">50 of 306</td><td class="r">&minus;6%</td><td>unclear</td></tr>
+<tr><td>Shallots</td><td>Rise &ge; 10%</td><td class="r">25 of 306</td><td class="r">+2%</td><td>unclear</td></tr>
+<tr><td>Shallots</td><td>Rise &ge; 20%</td><td class="r">4 of 306</td><td class="r">&minus;5%</td><td>too few events</td></tr>
+<tr><td>Shallots</td><td>Fall &ge; 10%</td><td class="r">19 of 306</td><td class="r">+6%</td><td>unclear</td></tr>
+<tr><td>Chicken</td><td>Rise &ge; 5%</td><td class="r">21 of 306</td><td class="r">+8%</td><td>unclear</td></tr>
+<tr><td>Chicken</td><td>Rise &ge; 10%</td><td class="r">0 of 306</td><td class="r">+59%</td><td>too few events</td></tr>
+<tr><td>Chicken</td><td>Fall &ge; 5%</td><td class="r">14 of 306</td><td class="r">+12%</td><td>unclear</td></tr>
+<tr><td>Garlic</td><td>Rise &ge; 5%</td><td class="r">12 of 306</td><td class="r">+8%</td><td>unclear</td></tr>
+<tr><td>Garlic</td><td>Rise &ge; 10%</td><td class="r">1 of 306</td><td class="r">+50%</td><td>too few events</td></tr>
+<tr><td>Garlic</td><td>Fall &ge; 5%</td><td class="r">0 of 306</td><td class="r">+68%</td><td>too few events</td></tr>
+<tr><td>Eggs</td><td>Rise &ge; 5%</td><td class="r">15 of 306</td><td class="r">0%</td><td>unclear</td></tr>
+<tr><td>Eggs</td><td>Rise &ge; 10%</td><td class="r">2 of 306</td><td class="r">+2%</td><td>too few events</td></tr>
+<tr><td>Eggs</td><td>Fall &ge; 5%</td><td class="r">7 of 306</td><td class="r">+4%</td><td>too few events</td></tr>
+</table></div>
+<ul>
+<li><strong>13 of 18</strong> questions have a lower score than the seasonal rate. <strong>0 of 18</strong> are better on the range test, 12 are unclear and 6 have too few events.</li>
+<li><strong>The large percentages rest on almost no events.</strong> Saying &quot;it will not happen&quot; more firmly than history does wins when it never happens.</li>
+<li><strong>The 10-event minimum was added in this correction.</strong> Without it, four rare questions would show as wins, with 0, 0, 1 and 7 events, and one as a loss.</li>
+<li>No correction is made for testing many questions.</li>
+</ul>
+
+<h2>4. Are the stated chances honest?</h2>
+<div class="wrap"><table>
+<tr><th rowspan="2">Stated chance</th><th colspan="3">Statistical model</th><th colspan="3">Seasonal usual rate</th></tr>
+<tr><th class="r">Cases</th><th class="r">Said</th><th class="r">Happened</th><th class="r">Cases</th><th class="r">Said</th><th class="r">Happened</th></tr>
+<tr><td>0% to 5%</td><td class="r">3,046</td><td class="r">2%</td><td class="r">2%</td><td class="r">2,654</td><td class="r">1%</td><td class="r">2%</td></tr>
+<tr><td>5% to 10%</td><td class="r">999</td><td class="r">7%</td><td class="r">7%</td><td class="r">929</td><td class="r">7%</td><td class="r">6%</td></tr>
+<tr><td>10% to 20%</td><td class="r">838</td><td class="r">14%</td><td class="r">12%</td><td class="r">1,173</td><td class="r">14%</td><td class="r">11%</td></tr>
+<tr><td>20% to 30%</td><td class="r">365</td><td class="r">24%</td><td class="r">24%</td><td class="r">554</td><td class="r">25%</td><td class="r">16%</td></tr>
+<tr><td>30% to 50%</td><td class="r">204</td><td class="r">37%</td><td class="r">20%</td><td class="r">192</td><td class="r">35%</td><td class="r">18%</td></tr>
+<tr><td>50% to 100%</td><td class="r">56</td><td class="r">61%</td><td class="r">25%</td><td class="r">6</td><td class="r">55%</td><td class="r">0%</td></tr>
+</table></div>
+<p>The model is close at low chances. From 30% to 50% it said 37% on average and 20% happened. Above 50% it said 61% and 25% happened. The seasonal rate also overstates at high chances. 6 times the model gave a larger rise a higher chance than a smaller rise of the same food on the same date.</p>
+
+<h2>5. Jev on all 5,508 questions</h2>
+<p>Each of the 1,836 fresh requests to <code>jev-1.16.0</code> covered one food in one week. All three answers per request matched the corrected inputs. No prior answers were reused.</p>
+<div class="wrap"><table><tr><th>Forecaster</th><th>Brier score</th><th>Jev minus comparator (90% interval)</th></tr>
+<tr><td>Jev</td><td>0.060288</td><td>—</td></tr>
+<tr><td>Logistic regression</td><td>0.060711</td><td>−0.002497 to +0.001605</td></tr>
+<tr><td>Seasonal rate</td><td>0.062837</td><td>−0.003651 to −0.001472</td></tr>
+<tr><td>Last three years</td><td>0.064415</td><td>−0.005848 to −0.002447</td></tr></table></div>
+<p>Jev beat both historical rates. Its lead over logistic regression is inconclusive. Jev received different inputs and may have seen these years during training. This retrospective comparison is not evidence of live performance. The paid model’s raw answers are not distributed.</p>
+
+<h2>6. What changed since the first results</h2>
+<div class="wrap"><table>
+<tr><th>Pooled Brier score</th><th class="r">Before</th><th class="r">Corrected</th></tr>
+<tr><td>Seasonal usual rate</td><td class="r">0.0628</td><td class="r">0.0628</td></tr>
+<tr><td>Usual rate, last three years</td><td class="r">0.0644</td><td class="r">0.0644</td></tr>
+<tr><td>Statistical model</td><td class="r">0.0606</td><td class="r">0.0607</td></tr>
+<tr><td>Statistical model against seasonal rate</td><td class="r">+3.5%</td><td class="r">+3.4%</td></tr>
+</table></div>
+<ul>
+<li><strong>Rain</strong> is now delayed. Rain inputs changed on all 1,236 rows that use them.</li>
+<li><strong>Usual rates</strong> now use only known outcomes: 131 seasonal and 133 three-year values changed.</li>
+<li><strong>Training</strong> now uses only known outcomes.</li>
+<li><strong>Outcomes:</strong> none of 7,416 question rows changed.</li>
+<li><strong>Each correction alone</strong> moves the statistical model&#x27;s score from 0.060614 to 0.060599 (training), 0.060618 (usual rates) or 0.060719 (rain). The rain rule causes most of the small loss.</li>
+<li><strong>Jev:</strong> the earlier overall figures are withdrawn; see section 5.</li>
+<li><strong>Before these corrections,</strong> the price cleaning was also changed after the first scores were seen. The statistical model&#x27;s lead over the seasonal rate went from 1.3% on 5,580 questions to 3.5% on 5,508. The question sets differ.</li>
+</ul>
+<p class="note">Earlier score files are in <code>results/archive/</code>.</p>
+
+<h2>7. Cleaning the price table</h2>
+<p>The published national average can jump on public holidays and collective-leave days. We assume few markets report then; no market counts were checked. One example: bird&#x27;s eye chili at 38,000, then 51,700, then 37,800 rupiah on three published days in November 2018.</p>
+<ul>
+<li><strong>Days off are not used:</strong> 154 published dates were dropped.</li>
+<li><strong>Working days:</strong> a price is replaced only when it sits far from the days before and after. Nine such food-days remained.</li>
+<li><strong>On a question date</strong> the same rules run on the data up to that date. 13 of 2,472 question-date prices differ by more than 2% from the final cleaned price.</li>
+</ul>
+
+<h2>8. Limits</h2>
+<ul>
+<li><strong>Historical test only.</strong> No live record exists.</li>
+<li><strong>National average, traditional markets.</strong> A buyer&#x27;s own supplier price can differ.</li>
+<li><strong>One price snapshot.</strong> Later revisions by Bank Indonesia cannot be ruled out. Publication delay is assumed to be zero days.</li>
+<li><strong>Weather carries hindsight.</strong> Today&#x27;s archive is not what a reader had then. The blend changes over time (ECMWF IFS starts in 2017), so &quot;normal for the season&quot; compares different models. The 2024 growing regions and weights are applied to all years.</li>
+<li><strong>Choices made after seeing data.</strong> Question thresholds, the cleaning method and its limits were chosen with the history in view. No data was held back.</li>
+<li><strong>Questions overlap,</strong> so there is less evidence than the question count suggests.</li>
+<li><strong>Policy shocks</strong> such as price caps are not in the inputs.</li>
+<li><strong>Rain&#x27;s value</strong> was not tested on its own.</li>
+</ul>
+
+<h2>9. When would a forecast be shown?</h2>
+<p>The design note written before the test said: &quot;a food and question is shown as a forecast only where the forecaster beats the seasonal rate on the test.&quot; Read as a lower Brier score, 13 of 18 questions pass for the statistical model. The range test is stricter, was added with the first scores, and 0 of 18 pass it. No outlook page exists, so neither rule has been applied.</p>
+
+<h2>10. Reproduce and sources</h2>
+<p><code>uv sync --locked</code>, <code>uv run pytest</code> and <code>uv run python -m pangan.score</code> reproduce sections 2 to 4 from <code>data/forecasts.csv</code>, without a key. A full rebuild is described in <code>README.md</code>.</p>
+<ul class="note">
+<li>Prices: Bank Indonesia, PIHPS Nasional. A public copy does not include the price data.</li>
+<li>Rain: Open-Meteo Historical Weather API, Best Match: a blend of ECMWF IFS, ERA5 and ERA5-Land. <a href="https://open-meteo.com/">Weather data by Open-Meteo.com</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</li>
+<li>Contains modified Copernicus Climate Change Service information 2026. Neither the European Commission nor ECMWF is responsible for any use that may be made of the Copernicus information or data it contains.</li>
+<li>Growing regions: Ministry of Agriculture of Indonesia, horticulture production 2024.</li>
+<li>No licence is granted yet; third-party data keeps its own terms. Full list: <a href="docs/third-party.md">docs/third-party.md</a>.</li>
+</ul>
+</main></body></html>
