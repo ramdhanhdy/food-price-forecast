@@ -32,7 +32,9 @@ All four forecasters answered the same 5,508 settled questions, dated 4 January 
 
 Without garlic, the statistical model's lead falls to 0.7%, also unclear. On single questions it has a lower score than the seasonal rate on 13 of 18, and passes the 90% range test on none.
 
-**Explore the results:** download the repository and open [`index.html`](index.html) in a browser. It lets you pick a food and a price move, set an alert line, and check calibration. The full written report is [`RESULTS.html`](RESULTS.html).
+**[Explore the interactive dashboard](https://ramdhanhdy.github.io/food-price-forecast/)** · [Read the full report](https://ramdhanhdy.github.io/food-price-forecast/RESULTS.html)
+
+Pick a food and a price move, set an alert threshold, and check calibration. To explore offline, download the repository and open [`index.html`](index.html).
 
 ## The business question
 
