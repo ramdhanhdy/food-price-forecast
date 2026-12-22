@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Food Price Outlook: can a forecast beat the season?</title>
+<meta name="description" content="A historical test of two-week price forecasts for six Indonesian staple foods. {{n}} questions, four forecasters, all results open to explore.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 2v12M7 6v8M11 9v5M14 4v10' stroke='%23c2331f' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/site.css">
+<noscript><style>.needs-js { display: none !important; }</style></noscript>
+<script src="assets/data.js" defer></script>
+<script src="assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the results</a>
+<header class="top">
+  <a class="brand" href="#main">Food Price Outlook</a>
+  <nav aria-label="Page">
+    <a href="#compare">Comparison</a>
+    <a href="#explore">Explore</a>
+    <a href="#calibration">Calibration</a>
+    <a href="#limits">Limits</a>
+    <a href="RESULTS.html">Full report</a>
+    <a href="https://github.com/ramdhanhdy/food-price-forecast">Code</a>
+  </nav>
+</header>
+
+<main id="main" tabindex="-1">
+<section class="hero">
+  <h1>Two weeks ahead, the season is hard to beat</h1>
+  <div class="intro">
+    <p class="lead">Buyers would like to know which staple prices are about to jump. We tested four ways of forecasting six Indonesian foods against what really happened from January 2021 to November 2026.</p>
+    <ul class="findings">
+      <li><strong>A small statistical model showed no clear lead</strong> over simply knowing the season.</li>
+      <li><strong>Jev, a paid outside model, did beat the season,</strong> but may have seen these years in training.</li>
+      <li><strong>Between the two models, the result is inconclusive.</strong></li>
+    </ul>
+    <p class="muted">This is a historical test. No live forecasts exist, and nothing here is buying advice.</p>
+  </div>
+</section>
+
+<section class="lanes" aria-labelledby="lanes-title">
+  <div class="section-head">
+    <h2 id="lanes-title">What there was to forecast: {{events}} yes answers in {{n}} questions</h2>
+    <p>Each lane is one yes/no question about the price 14 days later, asked for {{weeks}} weeks. A mark is a week when it happened. Only {{rate}} did, and they come in clusters. Pick a lane to explore it.</p>
+    <p class="key"><span><i class="swatch rise"></i>price rise</span> <span><i class="swatch fall"></i>price fall</span></p>
+  </div>
+  <div class="lane-grid">
+{{lanes}}
+  </div>
+  <div class="lane-years" aria-hidden="true"><div>{{years}}</div></div>
+</section>
+
+<section id="compare" aria-labelledby="compare-title">
+  <div class="section-head">
+    <h2 id="compare-title">All four, on the same {{n}} questions</h2>
+    <p>The Brier score is the average squared gap between the stated chance and what happened. Lower is better. Always knowing the answer would score 0.</p>
+  </div>
+  <div class="scroll" tabindex="0" role="region" aria-label="Scores of the four forecasters">
+  <table class="scores">
+    <thead><tr><th scope="col">Forecaster</th><th scope="col" class="num">Brier score</th><th scope="col" class="num">Against the season</th><th scope="col">What it is given</th><th scope="col">Can you check it?</th></tr></thead>
+    <tbody>
+      <tr><th scope="row"><span class="dot seasonal"></span>Seasonal rate</th><td class="num">{{brier_seasonal}}</td><td class="num">baseline</td><td>How often it happened at this time of year in the past</td><td>Yes, from this repository</td></tr>
+      <tr><th scope="row"><span class="dot recent"></span>Last three years</th><td class="num">{{brier_recent}}</td><td class="num">{{change_recent}}</td><td>The same, using the last three years only</td><td>Yes, from this repository</td></tr>
+      <tr><th scope="row"><span class="dot stat"></span>Logistic regression</th><td class="num">{{brier_stat}}</td><td class="num">{{change_stat}}</td><td>Recent price moves, seasonal rate, calendar, rain</td><td>Yes, from this repository</td></tr>
+      <tr><th scope="row"><span class="dot jev"></span>Jev (paid model)</th><td class="num">{{brier_jev}}</td><td class="num">{{change_jev}}</td><td>A different set: also price levels, more calendar and rain detail</td><td>Totals only. The weekly answers are not public</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <div class="panel">
+    <fieldset class="choice needs-js" id="reference">
+      <legend>Compare against</legend>
+      <label><input type="radio" name="reference" value="seasonal" checked><span>Seasonal rate</span></label>
+      <label><input type="radio" name="reference" value="recent"><span>Last three years</span></label>
+      <label><input type="radio" name="reference" value="stat"><span>Logistic regression</span></label>
+    </fieldset>
+    <div id="overall-forest" class="forest"></div>
+    <p id="overall-text" class="reading" aria-live="polite"></p>
+    <noscript><img src="docs/figures/comparison.svg" width="840" alt="Differences in Brier score. Logistic regression against the seasonal rate: {{stat_seasonal_diff}}, range {{stat_seasonal_lo}} to {{stat_seasonal_hi}}, {{stat_seasonal_verdict}}. Jev against the seasonal rate: {{jev_seasonal_diff}}, range {{jev_seasonal_lo}} to {{jev_seasonal_hi}}, {{jev_seasonal_verdict}}. Jev against logistic regression: {{jev_stat_diff}}, range {{jev_stat_lo}} to {{jev_stat_hi}}, {{jev_stat_verdict}}."></noscript>
+  </div>
+  <div class="notes">
+    <p><strong>Same questions, different inputs.</strong> Every one of Jev’s 1,836 requests was matched to the exact facts for that food and week, and all {{n}} questions were covered. But Jev and the logistic regression did not get the same facts, so this is not a pure test of model against model.</p>
+    <p><strong>What the range means.</strong> Whole four-week blocks were resampled 20,000 times. If the 90% range includes zero, the difference is called unclear. No correction is made for the many comparisons on this page.</p>
+  </div>
+</section>
+
+<section id="explore" aria-labelledby="explore-title">
+  <div class="section-head">
+    <h2 id="explore-title">Explore one food and one price move</h2>
+    <p>Results differ a lot by food, and most single questions are too uncertain to call.</p>
+  </div>
+  <noscript><p class="reading">The controls for this section need JavaScript. The table below and the <a href="RESULTS.html">full report</a> do not.</p></noscript>
+  <div class="needs-js">
+  <div class="controls">
+    <fieldset class="choice" id="foods"><legend>Food</legend></fieldset>
+    <fieldset class="choice" id="questions"><legend>Price in 14 days</legend></fieldset>
+  </div>
+  <p id="summary" class="summary" aria-live="polite"></p>
+  <div class="two">
+    <div>
+      <h3>Brier score, lower is better</h3>
+      <div id="bars" class="bars"></div>
+    </div>
+    <div>
+      <h3>Difference, with 90% range</h3>
+      <div id="question-forest" class="forest compact"></div>
+    </div>
+  </div>
+
+  <h3 class="gap-above">Week by week: what was said and what happened</h3>
+  <p class="muted">Jev is missing here because its weekly answers are not public.</p>
+  <div class="series" id="series" role="group" aria-label="Lines to show"></div>
+  <div class="timeline">
+    <div class="axis" id="axis" aria-hidden="true"></div>
+    <div class="plot" id="plot">
+      <svg id="lines" viewBox="0 0 306 100" preserveAspectRatio="none" aria-hidden="true"></svg>
+      <div class="alert-line" id="alert-line"></div>
+      <div class="cursor" id="cursor"></div>
+    </div>
+    <span class="strip-name" aria-hidden="true">Happened</span>
+    <svg id="strip" class="strip" viewBox="0 0 306 1" preserveAspectRatio="none" aria-hidden="true"></svg>
+    <div class="plot-years" aria-hidden="true">{{years}}</div>
+  </div>
+  <div class="slider">
+    <label for="week">Week</label>
+    <input type="range" id="week" min="0" max="305" value="0">
+    <output id="week-text" for="week"></output>
+  </div>
+
+  <div class="panel">
+    <h3>What if a buyer had acted on it?</h3>
+    <p>Set the chance at which you would act, for example by buying early. A low line catches more of the moves and raises more false alarms.</p>
+    <div class="slider">
+      <label for="alert">Act at</label>
+      <input type="range" id="alert" min="5" max="60" step="1" value="20">
+      <output id="alert-text" for="alert"></output>
+    </div>
+    <p id="alert-meaning" class="reading"></p>
+    <div class="scroll" tabindex="0" role="region" aria-label="Alerts at the chosen line">
+    <table class="alerts">
+      <thead><tr><th scope="col">Forecaster</th><th scope="col" class="num">Alerts</th><th scope="col" class="num">Right</th><th scope="col" class="num">False alarms</th><th scope="col" class="num">Missed</th><th scope="col" class="wide">Breakdown</th></tr></thead>
+      <tbody id="alerts"></tbody>
+    </table>
+    </div>
+    <p class="key"><span><i class="swatch rise"></i>right</span> <span><i class="swatch false"></i>false alarm</span> <span><i class="swatch missed"></i>missed</span></p>
+    <p class="muted">Counted in your browser from the public weekly forecasts. This looks back at known history, so it cannot show what a buyer would have saved. The test covers prices, not whether a supplier has stock.</p>
+  </div>
+  </div>
+
+  <details>
+    <summary>All 18 questions in one table</summary>
+    <div class="scroll" tabindex="0" role="region" aria-label="All 18 questions">
+    <table class="all">
+      <thead>
+        <tr><th scope="col" rowspan="2">Question</th><th scope="col" rowspan="2" class="num">Happened (of {{weeks}})</th><th scope="colgroup" colspan="4">Brier score</th><th scope="colgroup" colspan="3">Verdict</th></tr>
+        <tr><th scope="col" class="num">Seasonal</th><th scope="col" class="num">3 years</th><th scope="col" class="num">Logistic</th><th scope="col" class="num">Jev</th><th scope="col">Logistic v season</th><th scope="col">Jev v season</th><th scope="col">Jev v logistic</th></tr>
+      </thead>
+      <tbody>
+{{question_rows}}
+      </tbody>
+    </table>
+    </div>
+  </details>
+</section>
+
+<section id="calibration" aria-labelledby="calibration-title">
+  <div class="section-head">
+    <h2 id="calibration-title">The small model’s low chances held up. Its high ones did not.</h2>
+    <p>If a forecaster says 30%, it should happen about 30% of the time. When the logistic regression said more than 50%, it averaged {{cal_stat_5_said}} and the move happened {{cal_stat_5_happened}} of the time: {{cal_stat_5_events}} of {{cal_stat_5_n}} cases.</p>
+  </div>
+  <div class="panel">
+    <fieldset class="choice needs-js" id="calibration-choice">
+      <legend>Forecaster</legend>
+      <label><input type="radio" name="calibration" value="stat" checked><span>Logistic regression</span></label>
+      <label><input type="radio" name="calibration" value="seasonal"><span>Seasonal rate</span></label>
+      <label><input type="radio" name="calibration" value="recent"><span>Last three years</span></label>
+    </fieldset>
+    <p class="key needs-js"><span><i class="ring"></i>average said</span> <span><i class="full"></i>actually happened</span></p>
+    <div id="calibration-rows" class="calibration"></div>
+    <p id="calibration-text" class="reading" aria-live="polite"></p>
+    <noscript><img src="docs/figures/calibration.svg" width="840" alt="Stated chance against what happened for the logistic regression. From 30% to 50% it said {{cal_stat_4_said}} and {{cal_stat_4_happened}} happened, {{cal_stat_4_events}} of {{cal_stat_4_n}} cases. Above 50% it said {{cal_stat_5_said}} and {{cal_stat_5_happened}} happened, {{cal_stat_5_events}} of {{cal_stat_5_n}} cases."></noscript>
+  </div>
+  <div class="notes">
+    <p><strong>Look at the counts first.</strong> A group with few cases says little. Weekly questions also overlap, so the real amount of evidence is smaller than the counts suggest.</p>
+    <p><strong>No calibration for Jev.</strong> It needs the individual answers, and those are not public.</p>
+  </div>
+</section>
+
+<section id="limits" aria-labelledby="limits-title">
+  <h2 id="limits-title">What this test cannot tell you</h2>
+  <dl class="limits">
+    <div><dt>Whether it works live</dt><dd>Everything here looks back. There is no live record yet.</dd></div>
+    <div><dt>Whether Jev forecasts or remembers</dt><dd>It may have met these years in training. Treat its score as a best case.</dd></div>
+    <div><dt>What your supplier will charge</dt><dd>Prices are national averages from traditional markets.</dd></div>
+    <div><dt>How a fresh test would go</dt><dd>The price moves and the cleaning method were chosen after looking at this history. No data was held back.</dd></div>
+    <div><dt>What was known at the time</dt><dd>There is one price snapshot. Rain and calendar data carry some hindsight.</dd></div>
+    <div><dt>How policy shocks play out</dt><dd>Price caps and export bans are not in the inputs.</dd></div>
+  </dl>
+  <p>The <a href="https://github.com/ramdhanhdy/food-price-forecast/blob/main/docs/method.md">method</a> has the timing rules and every known limit.</p>
+</section>
+
+<section aria-labelledby="check-title">
+  <h2 id="check-title">Check it yourself</h2>
+  <p>The seasonal, three-year and logistic regression results can be recomputed offline, without a key. The Jev totals cannot.</p>
+  <pre tabindex="0" aria-label="Commands"><code>uv sync --locked
+uv run python -m pangan.score --out ../score-check --check results</code></pre>
+  <p>Files behind this page: <a href="data/forecasts.csv">weekly forecasts</a>, <a href="results/scores.csv">scores</a>, <a href="results/comparisons.csv">comparisons</a>, <a href="results/calibration.csv">calibration</a>, <a href="results/jev/scores_jev.csv">Jev scores</a>, <a href="results/jev/comparisons_jev.csv">Jev comparisons</a>, <a href="results/jev/coverage_jev.csv">Jev coverage</a>.</p>
+</section>
+</main>
+
+<footer>
+  <p>Prices: Bank Indonesia, <a href="https://www.bi.go.id/hargapangan">PIHPS Nasional</a>, traditional markets. Price data is not included. Rain: <a href="https://open-meteo.com/">Weather data by Open-Meteo.com</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Contains modified Copernicus Climate Change Service information 2026. Neither the European Commission nor ECMWF is responsible for any use of it. Growing regions: Ministry of Agriculture of Indonesia.</p>
+  <p>No licence is granted yet. Third-party data keeps its own terms: <a href="https://github.com/ramdhanhdy/food-price-forecast/blob/main/docs/third-party.md">sources and terms</a>.</p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 454" width="380" height="454" role="img" aria-labelledby="t d">
+<title id="t">Stated chance against what happened, logistic regression</title>
+<desc id="d">0% to 5%: said 2%, happened 2%, 64 of 3046 cases. 5% to 10%: said 7%, happened 7%, 66 of 999 cases. 10% to 20%: said 14%, happened 12%, 102 of 838 cases. 20% to 30%: said 24%, happened 24%, 86 of 365 cases. 30% to 50%: said 37%, happened 20%, 41 of 204 cases. 50% to 100%: said 61%, happened 25%, 14 of 56 cases.</desc>
+<style>.bg{fill:#fff}.ink{fill:#14201b}.muted{fill:#56625c}.line{stroke:#dfe5e1}.zero{stroke:#14201b}.lane{fill:#f1f5f2}
+.rise{stroke:#c2331f}.fall{stroke:#0b7268}.risef{fill:#c2331f}.fallf{fill:#0b7268}
+.season{fill:#66726b;stroke:#66726b}.stat{fill:#2450c8;stroke:#2450c8}.jev{fill:#a35f00;stroke:#a35f00}.gap{stroke:#b9c4be}
+.hollow{fill:#fff}text{font-family:system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif}.b{font-weight:650}
+@media (prefers-color-scheme:dark){
+.bg,.hollow{fill:#111714}.ink{fill:#e9efeb}.muted{fill:#a8b5ae}.line{stroke:#2e3a34}.zero{stroke:#e9efeb}.lane{fill:#1b2420}
+.rise{stroke:#ff8069}.fall{stroke:#4fc3b5}.risef{fill:#ff8069}.fallf{fill:#4fc3b5}
+.season{fill:#9aa7a0;stroke:#9aa7a0}.stat{fill:#8fadff;stroke:#8fadff}.jev{fill:#f0a63a;stroke:#f0a63a}.gap{stroke:#4a5851}}</style>
+<rect class="bg" width="380" height="454" rx="8"/>
+<text x="14" y="32" class="ink b" font-size="17">Low chances held up. High ones did not.</text>
+<text x="14" y="54" class="muted" font-size="13">Logistic regression, grouped by stated chance.</text>
+<circle class="stat hollow" stroke-width="2.5" cx="22" cy="73" r="5.5"/>
+<text x="35" y="78" class="ink" font-size="13">average said</text>
+<circle class="stat" cx="150" cy="73" r="6"/>
+<text x="163" y="78" class="ink" font-size="13">actually happened</text>
+<path class="line" d="M22.0 92V422"/>
+<text x="22" y="439" class="muted" font-size="13" text-anchor="middle">0%</text>
+<path class="line" d="M115.7 92V422"/>
+<text x="115.714" y="439" class="muted" font-size="13" text-anchor="middle">20%</text>
+<path class="line" d="M209.4 92V422"/>
+<text x="209.429" y="439" class="muted" font-size="13" text-anchor="middle">40%</text>
+<path class="line" d="M303.1 92V422"/>
+<text x="303.143" y="439" class="muted" font-size="13" text-anchor="middle">60%</text>
+<text x="14" y="110" class="ink b" font-size="13">0% to 5%</text>
+<text x="366" y="110" class="muted" font-size="13" text-anchor="end">64 of 3,046 happened</text>
+<path class="gap" stroke-width="4" d="M31.0 126H31.8"/>
+<circle class="stat hollow" stroke-width="2.5" cx="31.0" cy="126" r="5.5"/>
+<circle class="stat" cx="31.8" cy="126" r="6"/>
+<text x="44.8452" y="131" class="muted" font-size="13">said 2%, happened 2%</text>
+<text x="14" y="164" class="ink b" font-size="13">5% to 10%</text>
+<text x="366" y="164" class="muted" font-size="13" text-anchor="end">66 of 999 happened</text>
+<path class="gap" stroke-width="4" d="M53.0 180H55.5"/>
+<circle class="stat hollow" stroke-width="2.5" cx="55.5" cy="180" r="5.5"/>
+<circle class="stat" cx="53.0" cy="180" r="6"/>
+<text x="68.5043" y="185" class="muted" font-size="13">said 7%, happened 7%</text>
+<text x="14" y="218" class="ink b" font-size="13">10% to 20%</text>
+<text x="366" y="218" class="muted" font-size="13" text-anchor="end">102 of 838 happened</text>
+<path class="gap" stroke-width="4" d="M79.0 234H88.2"/>
+<circle class="stat hollow" stroke-width="2.5" cx="88.2" cy="234" r="5.5"/>
+<circle class="stat" cx="79.0" cy="234" r="6"/>
+<text x="101.224" y="239" class="muted" font-size="13">said 14%, happened 12%</text>
+<text x="14" y="272" class="ink b" font-size="13">20% to 30%</text>
+<text x="366" y="272" class="muted" font-size="13" text-anchor="end">86 of 365 happened</text>
+<path class="gap" stroke-width="4" d="M132.4 288H135.9"/>
+<circle class="stat hollow" stroke-width="2.5" cx="135.9" cy="288" r="5.5"/>
+<circle class="stat" cx="132.4" cy="288" r="6"/>
+<text x="148.913" y="293" class="muted" font-size="13">said 24%, happened 24%</text>
+<text x="14" y="326" class="ink b" font-size="13">30% to 50%</text>
+<text x="366" y="326" class="muted" font-size="13" text-anchor="end">41 of 204 happened</text>
+<path class="gap" stroke-width="4" d="M116.2 342H196.0"/>
+<circle class="stat hollow" stroke-width="2.5" cx="196.0" cy="342" r="5.5"/>
+<circle class="stat" cx="116.2" cy="342" r="6"/>
+<text x="104.173" y="347" class="ink b" font-size="13" text-anchor="end">20%</text>
+<text x="207.979" y="347" class="ink b" font-size="13">37%</text>
+<text x="14" y="380" class="ink b" font-size="13">50% to 100%</text>
+<text x="366" y="380" class="muted" font-size="13" text-anchor="end">14 of 56 happened</text>
+<path class="gap" stroke-width="4" d="M139.1 396H306.4"/>
+<circle class="stat hollow" stroke-width="2.5" cx="306.4" cy="396" r="5.5"/>
+<circle class="stat" cx="139.1" cy="396" r="6"/>
+<text x="127.143" y="401" class="ink b" font-size="13" text-anchor="end">25%</text>
+<text x="318.369" y="401" class="ink b" font-size="13">61%</text>
+</svg>

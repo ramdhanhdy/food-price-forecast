@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Food Price Outlook: can a forecast beat the season?</title>
+<meta name="description" content="A historical test of two-week price forecasts for six Indonesian staple foods. 5,508 questions, four forecasters, all results open to explore.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 2v12M7 6v8M11 9v5M14 4v10' stroke='%23c2331f' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/site.css">
+<noscript><style>.needs-js { display: none !important; }</style></noscript>
+<script src="assets/data.js" defer></script>
+<script src="assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the results</a>
+<header class="top">
+  <a class="brand" href="#main">Food Price Outlook</a>
+  <nav aria-label="Page">
+    <a href="#compare">Comparison</a>
+    <a href="#explore">Explore</a>
+    <a href="#calibration">Calibration</a>
+    <a href="#limits">Limits</a>
+    <a href="RESULTS.html">Full report</a>
+    <a href="https://github.com/ramdhanhdy/food-price-forecast">Code</a>
+  </nav>
+</header>
+
+<main id="main" tabindex="-1">
+<section class="hero">
+  <h1>Two weeks ahead, the season is hard to beat</h1>
+  <div class="intro">
+    <p class="lead">Buyers would like to know which staple prices are about to jump. We tested four ways of forecasting six Indonesian foods against what really happened from January 2021 to November 2026.</p>
+    <ul class="findings">
+      <li><strong>A small statistical model showed no clear lead</strong> over simply knowing the season.</li>
+      <li><strong>Jev, a paid outside model, did beat the season,</strong> but may have seen these years in training.</li>
+      <li><strong>Between the two models, the result is inconclusive.</strong></li>
+    </ul>
+    <p class="muted">This is a historical test. No live forecasts exist, and nothing here is buying advice.</p>
+  </div>
+</section>
+
+<section class="lanes" aria-labelledby="lanes-title">
+  <div class="section-head">
+    <h2 id="lanes-title">What there was to forecast: 373 yes answers in 5,508 questions</h2>
+    <p>Each lane is one yes/no question about the price 14 days later, asked for 306 weeks. A mark is a week when it happened. Only 6.8% did, and they come in clusters. Pick a lane to explore it.</p>
+    <p class="key"><span><i class="swatch rise"></i>price rise</span> <span><i class="swatch fall"></i>price fall</span></p>
+  </div>
+  <div class="lane-grid">
+<div class="lane-group"><h3>Bird&#x27;s eye chili</h3>
+<a class="lane" href="?food=cabai_rawit&amp;q=up10#explore" data-food="cabai_rawit" data-question="up10" aria-label="Bird&#x27;s eye chili, rise of 10% or more: 54 of 306 weeks. Explore this question."><span class="lane-name">up 10%</span><svg class="rise" viewBox="0 0 306 1" preserveAspectRatio="none" aria-hidden="true"><path d="M22.5 0V1M23.5 0V1M24.5 0V1M44.5 0V1M45.5 0V1M46.5 0V1M47.5 0V1M48.5 0V1M49.5 0V1M59.5 0V1M70.5 0V1M71.5 0V1M72.5 0V1M73.5 0V1M76.5 0V1M98.5 0V1M101.5 0V1M102.5 0V1M141.5 0V1M142.5 0V1M143.5 0V1M144.5 0V1M145.5 0V1M148.5 0V1M149.5 0V1M160.5 0V1M161.5 0V1M176.5 0V1M180.5 0V1M181.5 0V1M182.5 0V1M203.5 0V1M204.5 0V1M205.5 0V1M206.5 0V1M213.5 0V1M229.5 0V1M231.5 0V1M250.5 0V1M251.5 0V1M252.5 0V1M253.5 0V1M261.5 0V1M262.5 0V1M266.5 0V1M267.5 0V1M275.5 0V1M276.5 0V1M277.5 0V1M289.5 0V1M290.5 0V1M291.5 0V1M292.5 0V1M305.5 0V1"/></svg><span class="lane-count">54</span></a>
+<a class="lane" href="?food=cabai_rawit&amp;q=up20#explore" data-food="cabai_rawit" data-question="up20" aria-label="Bird&#x27;s eye chili, rise of 20% or more: 20 of 306 weeks. Explore this question."><span class="lane-name">up 20%</span><svg class="rise" viewBox="0 0 306 1" preserveAspectRatio="none" aria-hidden="true"><path d="M45.5 0V1M46.5 0V1M47.5 0V1M48.5 0V1M70.5 0V1M71.5 0V1M72.5 0V1M101.5 0V1M144.5 0V1M145.5 0V1M160.5 0V1M161.5 0V1M203.5 0V1M204.5 0V1M205.5 0V1M206.5 0V1M213.5 0V1M251.5 0V1M252.5 0V1M253.5 0V1"/></svg><span class="lane-count">20</span></a>
+<a class="lane" href="?food=cabai_rawit&amp;q=down10#explore" data-food="cabai_rawit" data-question="down10" aria-label="Bird&#x27;s eye chili, fall of 10% or more: 51 of 306 weeks. Explore this question."><span class="lane-name">down 10%</span><svg class="fall" viewBox="0 0 306 1" preserveAspectRatio="none" aria-hidden="true"><path d="M14.5 0V1M15.5 0V1M18.5 0V1M19.5 0V1M28.5 0V1M29.5 0V1M30.5 0V1M31.5 0V1M32.5 0V1M41.5 0V1M51.5 0V1M52.5 0V1M53.5 0V1M54.5 0V1M65.5 0V1M66.5 0V1M78.5 0V1M79.5 0V1M91.5 0V1M92.5 0V1M103.5 0V1M104.5 0V1M114.5 0V1M115.5 0V1M136.5 0V1M154.5 0V1M155.5 0V1M156.5 0V1M157.5 0V1M158.5 0V1M165.5 0V1M166.5 0V1M186.5 0V1M187.5 0V1M195.5 0V1M215.5 0V1M220.5 0V1M221.5 0V1M222.5 0V1M223.5 0V1M224.5 0V1M233.5 0V1M234.5 0V1M246.5 0V1M257.5 0V1M258.5 0V1M269.5 0V1M271.5 0V1M272.5 0V1M281.5 0V1M282.5 0V1"/></svg><span class="lane-count">51</span></a>
+</div>
+<div class="lane-group"><h3>Red chili</h3>
+<a class="lane" href="?food=cabai_merah&amp;q=up10#explore" data-food="cabai_merah" data-question="up10" aria-label="Red chili, rise of 10% or more: 60 of 306 weeks. Explore this question."><span class="lane-name">up 10%</span><svg class="rise" viewBox="0 0 306 1" preserveAspectRatio="none" aria-hidden="true"><path d="M16.5 0V1M17.5 0V1M24.5 0V1M26.5 0V1M37.5 0V1M38.5 0V1M42.5 0V1M43.5 0V1M46.5 0V1M47.5 0V1M56.5 0V1M57.5 0V1M58.5 0V1M59.5 0V1M70.5 0V1M71.5 0V1M72.5 0V1M73.5 0V1M74.5 0V1M76.5 0V1M84.5 0V1M117.5 0V1M126.5 0V1M127.5 0V1M144.5 0V1M145.5 0V1M146.5 0V1M147.5 0V1M149.5 0V1M150.5 0V1M160.5 0V1M161.5 0V1M170.5 0V1M175.5 0V1M176.5 0V1M202.5 0V1M203.5 0V1M204.5 0V1M205.5 0V1M213.5 0V1M217.5 0V1M226.5 0V1M239.5 0V1M240.5 0V1M251.5 0V1M261.5 0V1M262.5 0V1M263.5 0V1M266.5 0V1M267.5 0V1M274.5 0V1M276.5 0V1M277.5 0V1M290.5 0V1M291.5 0V1M292.5 0V1M293.5 0V1M295.5 0V1M296.5 0V1M305.5 0V1"/></svg><span class="lane-count">60</span></a>
+<a class="lane" href="?food=cabai_merah&amp;q=up20#explore" data-food="cabai_merah" data-question="up20" aria-label="Red chili, rise of 20% or more: 18 of 306 weeks. Explore this question."><span class="lane-name">up 20%</span><svg class="rise" viewBox="0 0 306 1" preserveAspectRatio="none" aria-hidden="true"><path d="M47.5 0V1M70.5 0V1M71.5 0V1M72.5 0V1M73.5 0V1M127.5 0V1M145.5 0V1M146.5 0V1M161.5 0V1M203.5 0V1M204.5 0V1M205.5 0V1M213.5 0V1M239.5 0V1M267.5 0V1M276.5 0V1M277.5 0V1M296.5 0V1"/></svg><span class="lane-count">18</span></a>
+<a class="lane" href="?food=cabai_merah&amp;q=down10#explore" data-food="cabai_merah" data-question="down10" aria-label="Red chili, fall of 10% or more: 50 of 306 weeks. Explore this question."><span class="lane-name">down 10%</span><svg class="fall" viewBox="0 0 306 1" preserveAspectRatio="none" aria-hidden="true"><path d="M14.5 0V1M15.5 0V1M18.5 0V1M19.5 0V1M28.5 0V1M29.5 0V1M51.5 0V1M52.5 0V1M65.5 0V1M66.5 0V1M78.5 0V1M79.5 0V1M81.5 0V1M82.5 0V1M86.5 0V1M87.5 0V1M88.5 0V1M91.5 0V1M92.5 0V1M93.5 0V1M114.5 0V1M115.5 0V1M119.5 0V1M129.5 0V1M130.5 0V1M138.5 0V1M152.5 0V1M154.5 0V1M155.5 0V1M164.5 0V1M165.5 0V1M166.5 0V1M178.5 0V1M179.5 0V1M187.5 0V1M188.5 0V1M189.5 0V1M210.5 0V1M211.5 0V1M215.5 0V1M224.5 0V1M228.5 0V1M254.5 0V1M255.5 0V1M256.5 0V1M257.5 0V1M258.5 0V1M264.5 0V1M265.5 0V1M269.5 0V1"/></svg><span class="lane-count">50</span></a>
+</div>
+<div class="lane-group"><h3>Shallots</h3>
+<a class="lane" href="?food=bawang_merah&amp;q=up10#explore" data-food="bawang_merah" data-question="up10" aria-label="Shallots, rise of 10% or more: 25 of 306 weeks. Explore this question."><span class="lane-name">up 10%</span><svg class="rise" viewBox="0 0 306 1" preserveAspectRatio="none" aria-hidden="true"><path d="M56.5 0V1M57.5 0V1M72.5 0V1M73.5 0V1M74.5 0V1M75.5 0V1M76.5 0V1M146.5 0V1M153.5 0V1M167.5 0V1M168.5 0V1M169.5 0V1M196.5 0V1M197.5 0V1M198.5 0V1M213.5 0V1M214.5 0V1M227.5 0V1M228.5 0V1M233.5 0V1M234.5 0V1M251.5 0V1M252.5 0V1M253.5 0V1M278.5 0V1"/></svg><span class="lane-count">25</span></a>
+<a class="lane" href="?food=bawang_merah&amp;q=up20#explore" data-food="bawang_merah" data-question="up20" aria-label="Shallots, rise of 20% or more: 4 of 306 weeks. Explore this question."><span class="lane-name">up 20%</span><svg class="rise" viewBox="0 0 306 1" preserveAspectRatio="none" aria-hidden="true"><path d="M73.5 0V1M74.5 0V1M168.5 0V1M169.5 0V1"/></svg><span class="lane-count">4</span></a>
+<a class="lane" href="?food=bawang_merah&amp;q=down10#explore" data-food="bawang_merah" data-question="down10" aria-label="Shallots, fall of 10% or more: 19 of 306 weeks. Explore this question."><span class="lane-name">down 10%</span><svg class="fall" viewBox="0 0 306 1" preserveAspectRatio="none" aria-hidden="true"><path d="M79.5 0V1M80.5 0V1M81.5 0V1M82.5 0V1M83.5 0V1M130.5 0V1M131.5 0V1M178.5 0V1M179.5 0V1M180.5 0V1M181.5 0V1M182.5 0V1M183.5 0V1M221.5 0V1M237.5 0V1M238.5 0V1M240.5 0V1M281.5 0V1M282.5 0V1"/></svg><span class="lane-count">19</span></a>
+</div>
+<div class="lane-group"><h3>Chicken</h3>
+<a class="lane" href="?food=daging_ayam&amp;q=up5#explore" data-food="daging_ayam" data-question="up5" aria-label="Chicken, rise of 5% or more: 21 of 306 weeks. Explore this question."><span class="lane-name">up 5%</span><svg class="rise" viewBox="0 0 306 1" preserveAspectRatio="none" aria-hidden="true"><path d="M12.5 0V1M13.5 0V1M17.5 0V1M33.5 0V1M50.5 0V1M51.5 0V1M67.5 0V1M68.5 0V1M72.5 0V1M100.5 0V1M117.5 0V1M118.5 0V1M121.5 0V1M168.5 0V1M194.5 0V1M204.5 0V1M240.5 0V1M250.5 0V1M267.5 0V1M284.5 0V1M305.5 0V1"/></svg><span class="lane-count">21</span></a>
+<a class="lane" href="?food=daging_ayam&amp;q=up10#explore" data-food="daging_ayam" data-question="up10" aria-label="Chicken, rise of 10% or more: 0 of 306 weeks. Explore this question."><span class="lane-name">up 10%</span><svg class="rise" viewBox="0 0 306 1" preserveAspectRatio="none" aria-hidden="true"><path d=""/></svg><span class="lane-count">0</span></a>
+<a class="lane" href="?food=daging_ayam&amp;q=down5#explore" data-food="daging_ayam" data-question="down5" aria-label="Chicken, fall of 5% or more: 14 of 306 weeks. Explore this question."><span class="lane-name">down 5%</span><svg class="fall" viewBox="0 0 306 1" preserveAspectRatio="none" aria-hidden="true"><path d="M19.5 0V1M24.5 0V1M25.5 0V1M54.5 0V1M55.5 0V1M69.5 0V1M103.5 0V1M130.5 0V1M131.5 0V1M132.5 0V1M169.5 0V1M219.5 0V1M271.5 0V1M272.5 0V1"/></svg><span class="lane-count">14</span></a>
+</div>
+<div class="lane-group"><h3>Garlic</h3>
+<a class="lane" href="?food=bawang_putih&amp;q=up5#explore" data-food="bawang_putih" data-question="up5" aria-label="Garlic, rise of 5% or more: 12 of 306 weeks. Explore this question."><span class="lane-name">up 5%</span><svg class="rise" viewBox="0 0 306 1" preserveAspectRatio="none" aria-hidden="true"><path d="M110.5 0V1M111.5 0V1M119.5 0V1M120.5 0V1M121.5 0V1M128.5 0V1M129.5 0V1M164.5 0V1M168.5 0V1M278.5 0V1M279.5 0V1M280.5 0V1"/></svg><span class="lane-count">12</span></a>
+<a class="lane" href="?food=bawang_putih&amp;q=up10#explore" data-food="bawang_putih" data-question="up10" aria-label="Garlic, rise of 10% or more: 1 of 306 weeks. Explore this question."><span class="lane-name">up 10%</span><svg class="rise" viewBox="0 0 306 1" preserveAspectRatio="none" aria-hidden="true"><path d="M279.5 0V1"/></svg><span class="lane-count">1</span></a>
+<a class="lane" href="?food=bawang_putih&amp;q=down5#explore" data-food="bawang_putih" data-question="down5" aria-label="Garlic, fall of 5% or more: 0 of 306 weeks. Explore this question."><span class="lane-name">down 5%</span><svg class="fall" viewBox="0 0 306 1" preserveAspectRatio="none" aria-hidden="true"><path d=""/></svg><span class="lane-count">0</span></a>
+</div>
+<div class="lane-group"><h3>Eggs</h3>
+<a class="lane" href="?food=telur_ayam&amp;q=up5#explore" data-food="telur_ayam" data-question="up5" aria-label="Eggs, rise of 5% or more: 15 of 306 weeks. Explore this question."><span class="lane-name">up 5%</span><svg class="rise" viewBox="0 0 306 1" preserveAspectRatio="none" aria-hidden="true"><path d="M13.5 0V1M42.5 0V1M43.5 0V1M48.5 0V1M49.5 0V1M50.5 0V1M66.5 0V1M67.5 0V1M82.5 0V1M83.5 0V1M112.5 0V1M121.5 0V1M162.5 0V1M202.5 0V1M203.5 0V1"/></svg><span class="lane-count">15</span></a>
+<a class="lane" href="?food=telur_ayam&amp;q=up10#explore" data-food="telur_ayam" data-question="up10" aria-label="Eggs, rise of 10% or more: 2 of 306 weeks. Explore this question."><span class="lane-name">up 10%</span><svg class="rise" viewBox="0 0 306 1" preserveAspectRatio="none" aria-hidden="true"><path d="M49.5 0V1M50.5 0V1"/></svg><span class="lane-count">2</span></a>
+<a class="lane" href="?food=telur_ayam&amp;q=down5#explore" data-food="telur_ayam" data-question="down5" aria-label="Eggs, fall of 5% or more: 7 of 306 weeks. Explore this question."><span class="lane-name">down 5%</span><svg class="fall" viewBox="0 0 306 1" preserveAspectRatio="none" aria-hidden="true"><path d="M2.5 0V1M52.5 0V1M53.5 0V1M54.5 0V1M55.5 0V1M56.5 0V1M88.5 0V1"/></svg><span class="lane-count">7</span></a></div>
+  </div>
+  <div class="lane-years" aria-hidden="true"><div><span style="left:0.00%">2021</span><span style="left:16.99%">2022</span><span style="left:33.66%">2023</span><span style="left:50.65%">2024</span><span style="left:67.65%">2025</span><span style="left:84.31%">2026</span></div></div>
+</section>
+
+<section id="compare" aria-labelledby="compare-title">
+  <div class="section-head">
+    <h2 id="compare-title">All four, on the same 5,508 questions</h2>
+    <p>The Brier score is the average squared gap between the stated chance and what happened. Lower is better. Always knowing the answer would score 0.</p>
+  </div>
+  <div class="scroll" tabindex="0" role="region" aria-label="Scores of the four forecasters">
+  <table class="scores">
+    <thead><tr><th scope="col">Forecaster</th><th scope="col" class="num">Brier score</th><th scope="col" class="num">Against the season</th><th scope="col">What it is given</th><th scope="col">Can you check it?</th></tr></thead>
+    <tbody>
+      <tr><th scope="row"><span class="dot seasonal"></span>Seasonal rate</th><td class="num">0.0628</td><td class="num">baseline</td><td>How often it happened at this time of year in the past</td><td>Yes, from this repository</td></tr>
+      <tr><th scope="row"><span class="dot recent"></span>Last three years</th><td class="num">0.0644</td><td class="num">2.5% higher</td><td>The same, using the last three years only</td><td>Yes, from this repository</td></tr>
+      <tr><th scope="row"><span class="dot stat"></span>Logistic regression</th><td class="num">0.0607</td><td class="num">3.4% lower</td><td>Recent price moves, seasonal rate, calendar, rain</td><td>Yes, from this repository</td></tr>
+      <tr><th scope="row"><span class="dot jev"></span>Jev (paid model)</th><td class="num">0.0603</td><td class="num">4.1% lower</td><td>A different set: also price levels, more calendar and rain detail</td><td>Totals only. The weekly answers are not public</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <div class="panel">
+    <fieldset class="choice needs-js" id="reference">
+      <legend>Compare against</legend>
+      <label><input type="radio" name="reference" value="seasonal" checked><span>Seasonal rate</span></label>
+      <label><input type="radio" name="reference" value="recent"><span>Last three years</span></label>
+      <label><input type="radio" name="reference" value="stat"><span>Logistic regression</span></label>
+    </fieldset>
+    <div id="overall-forest" class="forest"></div>
+    <p id="overall-text" class="reading" aria-live="polite"></p>
+    <noscript><img src="docs/figures/comparison.svg" width="840" alt="Differences in Brier score. Logistic regression against the seasonal rate: −0.0021, range −0.0044 to +0.0001, unclear. Jev against the seasonal rate: −0.0025, range −0.0037 to −0.0015, better. Jev against logistic regression: −0.0004, range −0.0025 to +0.0016, unclear."></noscript>
+  </div>
+  <div class="notes">
+    <p><strong>Same questions, different inputs.</strong> Every one of Jev’s 1,836 requests was matched to the exact facts for that food and week, and all 5,508 questions were covered. But Jev and the logistic regression did not get the same facts, so this is not a pure test of model against model.</p>
+    <p><strong>What the range means.</strong> Whole four-week blocks were resampled 20,000 times. If the 90% range includes zero, the difference is called unclear. No correction is made for the many comparisons on this page.</p>
+  </div>
+</section>
+
+<section id="explore" aria-labelledby="explore-title">
+  <div class="section-head">
+    <h2 id="explore-title">Explore one food and one price move</h2>
+    <p>Results differ a lot by food, and most single questions are too uncertain to call.</p>
+  </div>
+  <noscript><p class="reading">The controls for this section need JavaScript. The table below and the <a href="RESULTS.html">full report</a> do not.</p></noscript>
+  <div class="needs-js">
+  <div class="controls">
+    <fieldset class="choice" id="foods"><legend>Food</legend></fieldset>
+    <fieldset class="choice" id="questions"><legend>Price in 14 days</legend></fieldset>
+  </div>
+  <p id="summary" class="summary" aria-live="polite"></p>
+  <div class="two">
+    <div>
+      <h3>Brier score, lower is better</h3>
+      <div id="bars" class="bars"></div>
+    </div>
+    <div>
+      <h3>Difference, with 90% range</h3>
+      <div id="question-forest" class="forest compact"></div>
+    </div>
+  </div>
+
+  <h3 class="gap-above">Week by week: what was said and what happened</h3>
+  <p class="muted">Jev is missing here because its weekly answers are not public.</p>
+  <div class="series" id="series" role="group" aria-label="Lines to show"></div>
+  <div class="timeline">
+    <div class="axis" id="axis" aria-hidden="true"></div>
+    <div class="plot" id="plot">
+      <svg id="lines" viewBox="0 0 306 100" preserveAspectRatio="none" aria-hidden="true"></svg>
+      <div class="alert-line" id="alert-line"></div>
+      <div class="cursor" id="cursor"></div>
+    </div>
+    <span class="strip-name" aria-hidden="true">Happened</span>
+    <svg id="strip" class="strip" viewBox="0 0 306 1" preserveAspectRatio="none" aria-hidden="true"></svg>
+    <div class="plot-years" aria-hidden="true"><span style="left:0.00%">2021</span><span style="left:16.99%">2022</span><span style="left:33.66%">2023</span><span style="left:50.65%">2024</span><span style="left:67.65%">2025</span><span style="left:84.31%">2026</span></div>
+  </div>
+  <div class="slider">
+    <label for="week">Week</label>
+    <input type="range" id="week" min="0" max="305" value="0">
+    <output id="week-text" for="week"></output>
+  </div>
+
+  <div class="panel">
+    <h3>What if a buyer had acted on it?</h3>
+    <p>Set the chance at which you would act, for example by buying early. A low line catches more of the moves and raises more false alarms.</p>
+    <div class="slider">
+      <label for="alert">Act at</label>
+      <input type="range" id="alert" min="5" max="60" step="1" value="20">
+      <output id="alert-text" for="alert"></output>
+    </div>
+    <p id="alert-meaning" class="reading"></p>
+    <div class="scroll" tabindex="0" role="region" aria-label="Alerts at the chosen line">
+    <table class="alerts">
+      <thead><tr><th scope="col">Forecaster</th><th scope="col" class="num">Alerts</th><th scope="col" class="num">Right</th><th scope="col" class="num">False alarms</th><th scope="col" class="num">Missed</th><th scope="col" class="wide">Breakdown</th></tr></thead>
+      <tbody id="alerts"></tbody>
+    </table>
+    </div>
+    <p class="key"><span><i class="swatch rise"></i>right</span> <span><i class="swatch false"></i>false alarm</span> <span><i class="swatch missed"></i>missed</span></p>
+    <p class="muted">Counted in your browser from the public weekly forecasts. This looks back at known history, so it cannot show what a buyer would have saved. The test covers prices, not whether a supplier has stock.</p>
+  </div>
+  </div>
+
+  <details>
+    <summary>All 18 questions in one table</summary>
+    <div class="scroll" tabindex="0" role="region" aria-label="All 18 questions">
+    <table class="all">
+      <thead>
+        <tr><th scope="col" rowspan="2">Question</th><th scope="col" rowspan="2" class="num">Happened (of 306)</th><th scope="colgroup" colspan="4">Brier score</th><th scope="colgroup" colspan="3">Verdict</th></tr>
+        <tr><th scope="col" class="num">Seasonal</th><th scope="col" class="num">3 years</th><th scope="col" class="num">Logistic</th><th scope="col" class="num">Jev</th><th scope="col">Logistic v season</th><th scope="col">Jev v season</th><th scope="col">Jev v logistic</th></tr>
+      </thead>
+      <tbody>
+<tr><th scope="row">Bird&#x27;s eye chili, up 10%</th><td class="num">54</td><td class="num">0.1418</td><td class="num">0.1493</td><td class="num">0.1306</td><td class="num">0.1338</td><td>unclear</td><td>unclear</td><td>unclear</td></tr>
+<tr><th scope="row">Bird&#x27;s eye chili, up 20%</th><td class="num">20</td><td class="num">0.0603</td><td class="num">0.0646</td><td class="num">0.0589</td><td class="num">0.0578</td><td>unclear</td><td>unclear</td><td>unclear</td></tr>
+<tr><th scope="row">Bird&#x27;s eye chili, down 10%</th><td class="num">51</td><td class="num">0.1349</td><td class="num">0.1429</td><td class="num">0.1400</td><td class="num">0.1336</td><td>unclear</td><td>unclear</td><td>unclear</td></tr>
+<tr><th scope="row">Red chili, up 10%</th><td class="num">60</td><td class="num">0.1609</td><td class="num">0.1688</td><td class="num">0.1694</td><td class="num">0.1562</td><td>unclear</td><td>unclear</td><td>better</td></tr>
+<tr><th scope="row">Red chili, up 20%</th><td class="num">18</td><td class="num">0.0558</td><td class="num">0.0585</td><td class="num">0.0565</td><td class="num">0.0547</td><td>unclear</td><td>unclear</td><td>unclear</td></tr>
+<tr><th scope="row">Red chili, down 10%</th><td class="num">50</td><td class="num">0.1403</td><td class="num">0.1423</td><td class="num">0.1484</td><td class="num">0.1353</td><td>unclear</td><td>unclear</td><td>better</td></tr>
+<tr><th scope="row">Shallots, up 10%</th><td class="num">25</td><td class="num">0.0798</td><td class="num">0.0843</td><td class="num">0.0784</td><td class="num">0.0787</td><td>unclear</td><td>unclear</td><td>unclear</td></tr>
+<tr><th scope="row">Shallots, up 20%</th><td class="num">4</td><td class="num">0.0131</td><td class="num">0.0137</td><td class="num">0.0137</td><td class="num">0.0132</td><td>too few events</td><td>too few events</td><td>too few events</td></tr>
+<tr><th scope="row">Shallots, down 10%</th><td class="num">19</td><td class="num">0.0514</td><td class="num">0.0559</td><td class="num">0.0481</td><td class="num">0.0468</td><td>unclear</td><td>unclear</td><td>unclear</td></tr>
+<tr><th scope="row">Chicken, up 5%</th><td class="num">21</td><td class="num">0.0674</td><td class="num">0.0638</td><td class="num">0.0619</td><td class="num">0.0653</td><td>unclear</td><td>unclear</td><td>unclear</td></tr>
+<tr><th scope="row">Chicken, up 10%</th><td class="num">0</td><td class="num">0.0012</td><td class="num">0.0011</td><td class="num">0.0005</td><td class="num">0.0013</td><td>too few events</td><td>too few events</td><td>too few events</td></tr>
+<tr><th scope="row">Chicken, down 5%</th><td class="num">14</td><td class="num">0.0513</td><td class="num">0.0490</td><td class="num">0.0449</td><td class="num">0.0521</td><td>unclear</td><td>unclear</td><td>worse</td></tr>
+<tr><th scope="row">Garlic, up 5%</th><td class="num">12</td><td class="num">0.0528</td><td class="num">0.0515</td><td class="num">0.0485</td><td class="num">0.0487</td><td>unclear</td><td>better</td><td>unclear</td></tr>
+<tr><th scope="row">Garlic, up 10%</th><td class="num">1</td><td class="num">0.0132</td><td class="num">0.0089</td><td class="num">0.0066</td><td class="num">0.0099</td><td>too few events</td><td>too few events</td><td>too few events</td></tr>
+<tr><th scope="row">Garlic, down 5%</th><td class="num">0</td><td class="num">0.0290</td><td class="num">0.0229</td><td class="num">0.0093</td><td class="num">0.0224</td><td>too few events</td><td>too few events</td><td>too few events</td></tr>
+<tr><th scope="row">Eggs, up 5%</th><td class="num">15</td><td class="num">0.0479</td><td class="num">0.0494</td><td class="num">0.0478</td><td class="num">0.0487</td><td>unclear</td><td>unclear</td><td>unclear</td></tr>
+<tr><th scope="row">Eggs, up 10%</th><td class="num">2</td><td class="num">0.0068</td><td class="num">0.0072</td><td class="num">0.0067</td><td class="num">0.0066</td><td>too few events</td><td>too few events</td><td>too few events</td></tr>
+<tr><th scope="row">Eggs, down 5%</th><td class="num">7</td><td class="num">0.0231</td><td class="num">0.0254</td><td class="num">0.0223</td><td class="num">0.0200</td><td>too few events</td><td>too few events</td><td>too few events</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </details>
+</section>
+
+<section id="calibration" aria-labelledby="calibration-title">
+  <div class="section-head">
+    <h2 id="calibration-title">The small model’s low chances held up. Its high ones did not.</h2>
+    <p>If a forecaster says 30%, it should happen about 30% of the time. When the logistic regression said more than 50%, it averaged 61% and the move happened 25% of the time: 14 of 56 cases.</p>
+  </div>
+  <div class="panel">
+    <fieldset class="choice needs-js" id="calibration-choice">
+      <legend>Forecaster</legend>
+      <label><input type="radio" name="calibration" value="stat" checked><span>Logistic regression</span></label>
+      <label><input type="radio" name="calibration" value="seasonal"><span>Seasonal rate</span></label>
+      <label><input type="radio" name="calibration" value="recent"><span>Last three years</span></label>
+    </fieldset>
+    <p class="key needs-js"><span><i class="ring"></i>average said</span> <span><i class="full"></i>actually happened</span></p>
+    <div id="calibration-rows" class="calibration"></div>
+    <p id="calibration-text" class="reading" aria-live="polite"></p>
+    <noscript><img src="docs/figures/calibration.svg" width="840" alt="Stated chance against what happened for the logistic regression. From 30% to 50% it said 37% and 20% happened, 41 of 204 cases. Above 50% it said 61% and 25% happened, 14 of 56 cases."></noscript>
+  </div>
+  <div class="notes">
+    <p><strong>Look at the counts first.</strong> A group with few cases says little. Weekly questions also overlap, so the real amount of evidence is smaller than the counts suggest.</p>
+    <p><strong>No calibration for Jev.</strong> It needs the individual answers, and those are not public.</p>
+  </div>
+</section>
+
+<section id="limits" aria-labelledby="limits-title">
+  <h2 id="limits-title">What this test cannot tell you</h2>
+  <dl class="limits">
+    <div><dt>Whether it works live</dt><dd>Everything here looks back. There is no live record yet.</dd></div>
+    <div><dt>Whether Jev forecasts or remembers</dt><dd>It may have met these years in training. Treat its score as a best case.</dd></div>
+    <div><dt>What your supplier will charge</dt><dd>Prices are national averages from traditional markets.</dd></div>
+    <div><dt>How a fresh test would go</dt><dd>The price moves and the cleaning method were chosen after looking at this history. No data was held back.</dd></div>
+    <div><dt>What was known at the time</dt><dd>There is one price snapshot. Rain and calendar data carry some hindsight.</dd></div>
+    <div><dt>How policy shocks play out</dt><dd>Price caps and export bans are not in the inputs.</dd></div>
+  </dl>
+  <p>The <a href="https://github.com/ramdhanhdy/food-price-forecast/blob/main/docs/method.md">method</a> has the timing rules and every known limit.</p>
+</section>
+
+<section aria-labelledby="check-title">
+  <h2 id="check-title">Check it yourself</h2>
+  <p>The seasonal, three-year and logistic regression results can be recomputed offline, without a key. The Jev totals cannot.</p>
+  <pre tabindex="0" aria-label="Commands"><code>uv sync --locked
+uv run python -m pangan.score --out ../score-check --check results</code></pre>
+  <p>Files behind this page: <a href="data/forecasts.csv">weekly forecasts</a>, <a href="results/scores.csv">scores</a>, <a href="results/comparisons.csv">comparisons</a>, <a href="results/calibration.csv">calibration</a>, <a href="results/jev/scores_jev.csv">Jev scores</a>, <a href="results/jev/comparisons_jev.csv">Jev comparisons</a>, <a href="results/jev/coverage_jev.csv">Jev coverage</a>.</p>
+</section>
+</main>
+
+<footer>
+  <p>Prices: Bank Indonesia, <a href="https://www.bi.go.id/hargapangan">PIHPS Nasional</a>, traditional markets. Price data is not included. Rain: <a href="https://open-meteo.com/">Weather data by Open-Meteo.com</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Contains modified Copernicus Climate Change Service information 2026. Neither the European Commission nor ECMWF is responsible for any use of it. Growing regions: Ministry of Agriculture of Indonesia.</p>
+  <p>No licence is granted yet. Third-party data keeps its own terms: <a href="https://github.com/ramdhanhdy/food-price-forecast/blob/main/docs/third-party.md">sources and terms</a>.</p>
+</footer>
+</body>
+</html>

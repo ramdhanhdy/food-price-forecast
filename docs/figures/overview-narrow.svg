@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 608" width="380" height="608" role="img" aria-labelledby="t d">
+<title id="t">373 yes answers in 5,508 weekly questions</title>
+<desc id="d">Weeks out of 306 in which each question came true. Bird&#x27;s eye chili up 10%: 54; Bird&#x27;s eye chili up 20%: 20; Bird&#x27;s eye chili down 10%: 51; Red chili up 10%: 60; Red chili up 20%: 18; Red chili down 10%: 50; Shallots up 10%: 25; Shallots up 20%: 4; Shallots down 10%: 19; Chicken up 5%: 21; Chicken up 10%: 0; Chicken down 5%: 14; Garlic up 5%: 12; Garlic up 10%: 1; Garlic down 5%: 0; Eggs up 5%: 15; Eggs up 10%: 2; Eggs down 5%: 7.</desc>
+<style>.bg{fill:#fff}.ink{fill:#14201b}.muted{fill:#56625c}.line{stroke:#dfe5e1}.zero{stroke:#14201b}.lane{fill:#f1f5f2}
+.rise{stroke:#c2331f}.fall{stroke:#0b7268}.risef{fill:#c2331f}.fallf{fill:#0b7268}
+.season{fill:#66726b;stroke:#66726b}.stat{fill:#2450c8;stroke:#2450c8}.jev{fill:#a35f00;stroke:#a35f00}.gap{stroke:#b9c4be}
+.hollow{fill:#fff}text{font-family:system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif}.b{font-weight:650}
+@media (prefers-color-scheme:dark){
+.bg,.hollow{fill:#111714}.ink{fill:#e9efeb}.muted{fill:#a8b5ae}.line{stroke:#2e3a34}.zero{stroke:#e9efeb}.lane{fill:#1b2420}
+.rise{stroke:#ff8069}.fall{stroke:#4fc3b5}.risef{fill:#ff8069}.fallf{fill:#4fc3b5}
+.season{fill:#9aa7a0;stroke:#9aa7a0}.stat{fill:#8fadff;stroke:#8fadff}.jev{fill:#f0a63a;stroke:#f0a63a}.gap{stroke:#4a5851}}</style>
+<rect class="bg" width="380" height="608" rx="8"/>
+<text x="14" y="32" class="ink b" font-size="17">373 yes answers in 5,508 questions</text>
+<text x="14" y="53" class="muted" font-size="13">One lane per question, 306 weeks each.</text>
+<text x="14" y="71" class="muted" font-size="13">A mark is a week when it happened.</text>
+<rect class="risef" x="14" y="81" width="4" height="13"/>
+<text x="24" y="92" class="ink" font-size="13">price rise</text>
+<rect class="fallf" x="114" y="81" width="4" height="13"/>
+<text x="124" y="92" class="ink" font-size="13">price fall</text>
+<text x="14" y="124" class="ink b" font-size="13">Bird's eye chili</text>
+<text x="66" y="141" class="muted" font-size="13" text-anchor="end">up 10%</text>
+<rect class="lane" x="74" y="129" width="264" height="15"/>
+<path class="rise" stroke-width="1.4" d="M93.4 129v15M94.3 129v15M95.1 129v15M112.4 129v15M113.3 129v15M114.1 129v15M115.0 129v15M115.8 129v15M116.7 129v15M125.3 129v15M134.8 129v15M135.7 129v15M136.5 129v15M137.4 129v15M140.0 129v15M159.0 129v15M161.6 129v15M162.4 129v15M196.1 129v15M196.9 129v15M197.8 129v15M198.7 129v15M199.5 129v15M202.1 129v15M203.0 129v15M212.5 129v15M213.3 129v15M226.3 129v15M229.7 129v15M230.6 129v15M231.5 129v15M249.6 129v15M250.4 129v15M251.3 129v15M252.2 129v15M258.2 129v15M272.0 129v15M273.7 129v15M290.1 129v15M291.0 129v15M291.8 129v15M292.7 129v15M299.6 129v15M300.5 129v15M303.9 129v15M304.8 129v15M311.7 129v15M312.5 129v15M313.4 129v15M323.8 129v15M324.6 129v15M325.5 129v15M326.4 129v15M337.6 129v15"/>
+<text x="366" y="141" class="ink" font-size="13" text-anchor="end">54</text>
+<text x="66" y="159" class="muted" font-size="13" text-anchor="end">up 20%</text>
+<rect class="lane" x="74" y="147" width="264" height="15"/>
+<path class="rise" stroke-width="1.4" d="M113.3 147v15M114.1 147v15M115.0 147v15M115.8 147v15M134.8 147v15M135.7 147v15M136.5 147v15M161.6 147v15M198.7 147v15M199.5 147v15M212.5 147v15M213.3 147v15M249.6 147v15M250.4 147v15M251.3 147v15M252.2 147v15M258.2 147v15M291.0 147v15M291.8 147v15M292.7 147v15"/>
+<text x="366" y="159" class="ink" font-size="13" text-anchor="end">20</text>
+<text x="66" y="177" class="muted" font-size="13" text-anchor="end">down 10%</text>
+<rect class="lane" x="74" y="165" width="264" height="15"/>
+<path class="fall" stroke-width="1.4" d="M86.5 165v15M87.4 165v15M90.0 165v15M90.8 165v15M98.6 165v15M99.5 165v15M100.3 165v15M101.2 165v15M102.0 165v15M109.8 165v15M118.4 165v15M119.3 165v15M120.2 165v15M121.0 165v15M130.5 165v15M131.4 165v15M141.7 165v15M142.6 165v15M152.9 165v15M153.8 165v15M163.3 165v15M164.2 165v15M172.8 165v15M173.6 165v15M191.8 165v15M207.3 165v15M208.2 165v15M209.0 165v15M209.9 165v15M210.7 165v15M216.8 165v15M217.6 165v15M234.9 165v15M235.8 165v15M242.7 165v15M259.9 165v15M264.2 165v15M265.1 165v15M266.0 165v15M266.8 165v15M267.7 165v15M275.5 165v15M276.3 165v15M286.7 165v15M296.2 165v15M297.0 165v15M306.5 165v15M308.2 165v15M309.1 165v15M316.9 165v15M317.7 165v15"/>
+<text x="366" y="177" class="ink" font-size="13" text-anchor="end">51</text>
+<text x="14" y="202" class="ink b" font-size="13">Red chili</text>
+<text x="66" y="219" class="muted" font-size="13" text-anchor="end">up 10%</text>
+<rect class="lane" x="74" y="207" width="264" height="15"/>
+<path class="rise" stroke-width="1.4" d="M88.2 207v15M89.1 207v15M95.1 207v15M96.9 207v15M106.4 207v15M107.2 207v15M110.7 207v15M111.5 207v15M114.1 207v15M115.0 207v15M122.7 207v15M123.6 207v15M124.5 207v15M125.3 207v15M134.8 207v15M135.7 207v15M136.5 207v15M137.4 207v15M138.3 207v15M140.0 207v15M146.9 207v15M175.4 207v15M183.1 207v15M184.0 207v15M198.7 207v15M199.5 207v15M200.4 207v15M201.3 207v15M203.0 207v15M203.8 207v15M212.5 207v15M213.3 207v15M221.1 207v15M225.4 207v15M226.3 207v15M248.7 207v15M249.6 207v15M250.4 207v15M251.3 207v15M258.2 207v15M261.6 207v15M269.4 207v15M280.6 207v15M281.5 207v15M291.0 207v15M299.6 207v15M300.5 207v15M301.3 207v15M303.9 207v15M304.8 207v15M310.8 207v15M312.5 207v15M313.4 207v15M324.6 207v15M325.5 207v15M326.4 207v15M327.2 207v15M328.9 207v15M329.8 207v15M337.6 207v15"/>
+<text x="366" y="219" class="ink" font-size="13" text-anchor="end">60</text>
+<text x="66" y="237" class="muted" font-size="13" text-anchor="end">up 20%</text>
+<rect class="lane" x="74" y="225" width="264" height="15"/>
+<path class="rise" stroke-width="1.4" d="M115.0 225v15M134.8 225v15M135.7 225v15M136.5 225v15M137.4 225v15M184.0 225v15M199.5 225v15M200.4 225v15M213.3 225v15M249.6 225v15M250.4 225v15M251.3 225v15M258.2 225v15M280.6 225v15M304.8 225v15M312.5 225v15M313.4 225v15M329.8 225v15"/>
+<text x="366" y="237" class="ink" font-size="13" text-anchor="end">18</text>
+<text x="66" y="255" class="muted" font-size="13" text-anchor="end">down 10%</text>
+<rect class="lane" x="74" y="243" width="264" height="15"/>
+<path class="fall" stroke-width="1.4" d="M86.5 243v15M87.4 243v15M90.0 243v15M90.8 243v15M98.6 243v15M99.5 243v15M118.4 243v15M119.3 243v15M130.5 243v15M131.4 243v15M141.7 243v15M142.6 243v15M144.3 243v15M145.2 243v15M148.6 243v15M149.5 243v15M150.4 243v15M152.9 243v15M153.8 243v15M154.7 243v15M172.8 243v15M173.6 243v15M177.1 243v15M185.7 243v15M186.6 243v15M193.5 243v15M205.6 243v15M207.3 243v15M208.2 243v15M215.9 243v15M216.8 243v15M217.6 243v15M228.0 243v15M228.9 243v15M235.8 243v15M236.6 243v15M237.5 243v15M255.6 243v15M256.5 243v15M259.9 243v15M267.7 243v15M271.1 243v15M293.6 243v15M294.4 243v15M295.3 243v15M296.2 243v15M297.0 243v15M302.2 243v15M303.1 243v15M306.5 243v15"/>
+<text x="366" y="255" class="ink" font-size="13" text-anchor="end">50</text>
+<text x="14" y="280" class="ink b" font-size="13">Shallots</text>
+<text x="66" y="297" class="muted" font-size="13" text-anchor="end">up 10%</text>
+<rect class="lane" x="74" y="285" width="264" height="15"/>
+<path class="rise" stroke-width="1.4" d="M122.7 285v15M123.6 285v15M136.5 285v15M137.4 285v15M138.3 285v15M139.1 285v15M140.0 285v15M200.4 285v15M206.4 285v15M218.5 285v15M219.4 285v15M220.2 285v15M243.5 285v15M244.4 285v15M245.3 285v15M258.2 285v15M259.1 285v15M270.3 285v15M271.1 285v15M275.5 285v15M276.3 285v15M291.0 285v15M291.8 285v15M292.7 285v15M314.3 285v15"/>
+<text x="366" y="297" class="ink" font-size="13" text-anchor="end">25</text>
+<text x="66" y="315" class="muted" font-size="13" text-anchor="end">up 20%</text>
+<rect class="lane" x="74" y="303" width="264" height="15"/>
+<path class="rise" stroke-width="1.4" d="M137.4 303v15M138.3 303v15M219.4 303v15M220.2 303v15"/>
+<text x="366" y="315" class="ink" font-size="13" text-anchor="end">4</text>
+<text x="66" y="333" class="muted" font-size="13" text-anchor="end">down 10%</text>
+<rect class="lane" x="74" y="321" width="264" height="15"/>
+<path class="fall" stroke-width="1.4" d="M142.6 321v15M143.5 321v15M144.3 321v15M145.2 321v15M146.0 321v15M186.6 321v15M187.5 321v15M228.0 321v15M228.9 321v15M229.7 321v15M230.6 321v15M231.5 321v15M232.3 321v15M265.1 321v15M278.9 321v15M279.8 321v15M281.5 321v15M316.9 321v15M317.7 321v15"/>
+<text x="366" y="333" class="ink" font-size="13" text-anchor="end">19</text>
+<text x="14" y="358" class="ink b" font-size="13">Chicken</text>
+<text x="66" y="375" class="muted" font-size="13" text-anchor="end">up 5%</text>
+<rect class="lane" x="74" y="363" width="264" height="15"/>
+<path class="rise" stroke-width="1.4" d="M84.8 363v15M85.6 363v15M89.1 363v15M102.9 363v15M117.6 363v15M118.4 363v15M132.2 363v15M133.1 363v15M136.5 363v15M160.7 363v15M175.4 363v15M176.2 363v15M178.8 363v15M219.4 363v15M241.8 363v15M250.4 363v15M281.5 363v15M290.1 363v15M304.8 363v15M319.5 363v15M337.6 363v15"/>
+<text x="366" y="375" class="ink" font-size="13" text-anchor="end">21</text>
+<text x="66" y="393" class="muted" font-size="13" text-anchor="end">up 10%</text>
+<rect class="lane" x="74" y="381" width="264" height="15"/>
+<path class="rise" stroke-width="1.4" d=""/>
+<text x="366" y="393" class="ink" font-size="13" text-anchor="end">0</text>
+<text x="66" y="411" class="muted" font-size="13" text-anchor="end">down 5%</text>
+<rect class="lane" x="74" y="399" width="264" height="15"/>
+<path class="fall" stroke-width="1.4" d="M90.8 399v15M95.1 399v15M96.0 399v15M121.0 399v15M121.9 399v15M134.0 399v15M163.3 399v15M186.6 399v15M187.5 399v15M188.3 399v15M220.2 399v15M263.4 399v15M308.2 399v15M309.1 399v15"/>
+<text x="366" y="411" class="ink" font-size="13" text-anchor="end">14</text>
+<text x="14" y="436" class="ink b" font-size="13">Garlic</text>
+<text x="66" y="453" class="muted" font-size="13" text-anchor="end">up 5%</text>
+<rect class="lane" x="74" y="441" width="264" height="15"/>
+<path class="rise" stroke-width="1.4" d="M169.3 441v15M170.2 441v15M177.1 441v15M178.0 441v15M178.8 441v15M184.9 441v15M185.7 441v15M215.9 441v15M219.4 441v15M314.3 441v15M315.1 441v15M316.0 441v15"/>
+<text x="366" y="453" class="ink" font-size="13" text-anchor="end">12</text>
+<text x="66" y="471" class="muted" font-size="13" text-anchor="end">up 10%</text>
+<rect class="lane" x="74" y="459" width="264" height="15"/>
+<path class="rise" stroke-width="1.4" d="M315.1 459v15"/>
+<text x="366" y="471" class="ink" font-size="13" text-anchor="end">1</text>
+<text x="66" y="489" class="muted" font-size="13" text-anchor="end">down 5%</text>
+<rect class="lane" x="74" y="477" width="264" height="15"/>
+<path class="fall" stroke-width="1.4" d=""/>
+<text x="366" y="489" class="ink" font-size="13" text-anchor="end">0</text>
+<text x="14" y="514" class="ink b" font-size="13">Eggs</text>
+<text x="66" y="531" class="muted" font-size="13" text-anchor="end">up 5%</text>
+<rect class="lane" x="74" y="519" width="264" height="15"/>
+<path class="rise" stroke-width="1.4" d="M85.6 519v15M110.7 519v15M111.5 519v15M115.8 519v15M116.7 519v15M117.6 519v15M131.4 519v15M132.2 519v15M145.2 519v15M146.0 519v15M171.1 519v15M178.8 519v15M214.2 519v15M248.7 519v15M249.6 519v15"/>
+<text x="366" y="531" class="ink" font-size="13" text-anchor="end">15</text>
+<text x="66" y="549" class="muted" font-size="13" text-anchor="end">up 10%</text>
+<rect class="lane" x="74" y="537" width="264" height="15"/>
+<path class="rise" stroke-width="1.4" d="M116.7 537v15M117.6 537v15"/>
+<text x="366" y="549" class="ink" font-size="13" text-anchor="end">2</text>
+<text x="66" y="567" class="muted" font-size="13" text-anchor="end">down 5%</text>
+<rect class="lane" x="74" y="555" width="264" height="15"/>
+<path class="fall" stroke-width="1.4" d="M76.2 555v15M119.3 555v15M120.2 555v15M121.0 555v15M121.9 555v15M122.7 555v15M150.4 555v15"/>
+<text x="366" y="567" class="ink" font-size="13" text-anchor="end">7</text>
+<path class="line" d="M74.0 574v6"/>
+<text x="74" y="594" class="muted" font-size="13">’21</text>
+<path class="line" d="M118.9 574v6"/>
+<text x="118.863" y="594" class="muted" font-size="13">’22</text>
+<path class="line" d="M162.9 574v6"/>
+<text x="162.863" y="594" class="muted" font-size="13">’23</text>
+<path class="line" d="M207.7 574v6"/>
+<text x="207.725" y="594" class="muted" font-size="13">’24</text>
+<path class="line" d="M252.6 574v6"/>
+<text x="252.588" y="594" class="muted" font-size="13">’25</text>
+<path class="line" d="M296.6 574v6"/>
+<text x="296.588" y="594" class="muted" font-size="13">’26</text>
+</svg>

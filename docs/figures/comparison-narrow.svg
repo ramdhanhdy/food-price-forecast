@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 562" width="380" height="562" role="img" aria-labelledby="t d">
+<title id="t">How the four forecasters compare</title>
+<desc id="d">Last three years scored 0.0644: +0.0016, no range published. Logistic regression scored 0.0607: −0.0021, 90% range −0.0044 to +0.0001, unclear: range includes zero. Jev (paid model) scored 0.0603: −0.0025, 90% range −0.0037 to −0.0015, better: range is below zero. Jev against logistic regression: −0.0004, 90% range −0.0025 to +0.0016, unclear: range includes zero.</desc>
+<style>.bg{fill:#fff}.ink{fill:#14201b}.muted{fill:#56625c}.line{stroke:#dfe5e1}.zero{stroke:#14201b}.lane{fill:#f1f5f2}
+.rise{stroke:#c2331f}.fall{stroke:#0b7268}.risef{fill:#c2331f}.fallf{fill:#0b7268}
+.season{fill:#66726b;stroke:#66726b}.stat{fill:#2450c8;stroke:#2450c8}.jev{fill:#a35f00;stroke:#a35f00}.gap{stroke:#b9c4be}
+.hollow{fill:#fff}text{font-family:system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif}.b{font-weight:650}
+@media (prefers-color-scheme:dark){
+.bg,.hollow{fill:#111714}.ink{fill:#e9efeb}.muted{fill:#a8b5ae}.line{stroke:#2e3a34}.zero{stroke:#e9efeb}.lane{fill:#1b2420}
+.rise{stroke:#ff8069}.fall{stroke:#4fc3b5}.risef{fill:#ff8069}.fallf{fill:#4fc3b5}
+.season{fill:#9aa7a0;stroke:#9aa7a0}.stat{fill:#8fadff;stroke:#8fadff}.jev{fill:#f0a63a;stroke:#f0a63a}.gap{stroke:#4a5851}}</style>
+<rect class="bg" width="380" height="562" rx="8"/>
+<text x="14" y="32" class="ink b" font-size="17">Jev beat the season. The small model</text>
+<text x="14" y="53" class="ink b" font-size="17">may have. No clear winner of the two.</text>
+<text x="14" y="76" class="muted" font-size="13">Difference in Brier score, with 90% range.</text>
+<path class="zero" stroke-width="1.2" stroke-dasharray="3 3" d="M246.0 134V506"/>
+<text x="14" y="124" class="ink b" font-size="13">Against the seasonal rate (0.0628)</text>
+<text x="14" y="150" class="ink" font-size="13">Last three years, scored 0.0644</text>
+<text x="14" y="188" class="ink" font-size="13">+0.0016</text>
+<text x="14" y="205" class="muted" font-size="13">no range published</text>
+<circle class="season hollow" stroke-width="2.5" cx="316.7" cy="164" r="6"/>
+<text x="14" y="234" class="ink" font-size="13">Logistic regression, scored 0.0607</text>
+<text x="14" y="272" class="ink" font-size="13">−0.0021 (−0.0044 to +0.0001)</text>
+<text x="14" y="289" class="muted" font-size="13">unclear: range includes zero</text>
+<path class="stat" stroke-width="5" stroke-linecap="round" stroke-opacity=".45" d="M50.0 248H251.3"/>
+<circle class="stat" cx="150.8" cy="248" r="6.5"/>
+<text x="14" y="318" class="ink" font-size="13">Jev (paid model), scored 0.0603</text>
+<text x="14" y="356" class="ink" font-size="13">−0.0025 (−0.0037 to −0.0015)</text>
+<text x="14" y="373" class="muted" font-size="13">better: range is below zero</text>
+<path class="jev" stroke-width="5" stroke-linecap="round" stroke-opacity=".45" d="M82.4 332H180.1"/>
+<circle class="jev" cx="131.8" cy="332" r="6.5"/>
+<text x="14" y="410" class="ink b" font-size="13">Head to head</text>
+<text x="14" y="436" class="ink" font-size="13">Jev against logistic regression</text>
+<text x="14" y="474" class="ink" font-size="13">−0.0004 (−0.0025 to +0.0016)</text>
+<text x="14" y="491" class="muted" font-size="13">unclear: range includes zero</text>
+<path class="jev" stroke-width="5" stroke-linecap="round" stroke-opacity=".45" d="M134.1 450H317.9"/>
+<circle class="jev" cx="227.0" cy="450" r="6.5"/>
+<path class="line" d="M66.8 506v6"/>
+<text x="66.8" y="527" class="muted" font-size="13" text-anchor="middle">−0.004</text>
+<path class="line" d="M156.4 506v6"/>
+<text x="156.4" y="527" class="muted" font-size="13" text-anchor="middle">−0.002</text>
+<path class="line" d="M246.0 506v6"/>
+<text x="246" y="527" class="muted" font-size="13" text-anchor="middle">0</text>
+<path class="line" d="M335.6 506v6"/>
+<text x="335.6" y="527" class="muted" font-size="13" text-anchor="middle">+0.002</text>
+<text x="236" y="547" class="ink" font-size="13" text-anchor="end">← better</text>
+<text x="256" y="547" class="ink" font-size="13">worse →</text>
+</svg>
